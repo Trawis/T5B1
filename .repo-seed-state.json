@@ -10,9 +10,9 @@
     ".agents/conventions/python.md": "375845d792569df6e9413907447f25c0d358fe687ab8ee3007a02a23405ae310",
     ".agents/conventions/scripts.md": "70892ff18e66a620f3f4890a869ccbeb2149549b7a398aa347b135fddfede4d0",
     ".agents/conventions/shell.md": "d70428c595cc70629fffcdb226128678d98a2186fc986980a4455168768865d3",
-    ".agents/guidelines/ci-cd.md": "fb42e331f93d0ed56318656596a593fbf489701f9e917d36b61837fdf0f9649a",
+    ".agents/guidelines/ci-cd.md": "7a3dc36a440e618739e8013bdb48d4b5eeb1a358d4b4aef4c6135457f543a30c",
     ".agents/guidelines/documentation.md": "908d85af376abd4c7e3d3f60c389bf9db52f18c022b237d0df34bf92647d7f34",
-    ".agents/guidelines/git.md": "80fb93e8f8675c42f1ec72a3dbd1a5afd8c4a61ed35f33bc78a234db49c205c7",
+    ".agents/guidelines/git.md": "a677c198106f3d03794a80ef93cc3f7e7affbfa07d2c5c3cb06b6c94c64765a1",
     ".agents/guidelines/issues.md": "4bb8d4613b3d87e07c86d7a1cae8ec65e279bca4eed063f368caa40392f9a717",
     ".agents/skills/rs-architecture-review/NOTICE.md": "ac4372acc9bbfe66a591c668d0094b64a6754dd18359684dbbd2f172201d72d7",
     ".agents/skills/rs-architecture-review/SKILL.md": "3222294fb4ccca312bfb32691479b162d67ef54b57556a88027ad81e69b1f90e",
@@ -66,7 +66,7 @@
     "docs/templates/tsd.template.md": "e5458fc3eab8778c6648f62a28ddb6e237c06bbf83191be02d09c7e165cf2c90",
     "scripts/sync-docs.py": "abf407edf42a56204c9700133b715ca10b4a03ffeb5a63cf57548b4c67040292"
   },
-  "pack_version": "7.0.1",
+  "pack_version": "7.0.3",
   "profile": "library",
   "schema_version": 2,
   "tombstones": {}

@@ -27,6 +27,41 @@ default labeling can introduce labels outside the canonical catalog. Preserve
 project-owned configuration, other ecosystems and security-update settings.
 See [issue guidance](issues.md) for the canonical labels.
 
+## Versioning
+
+For projects with a versioned public interface, default to
+[Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html), unless an
+established project or ecosystem policy differs. Unversioned projects need
+not adopt SemVer. Record the compatibility contract, canonical version source
+and release policy in project-owned guidance (e.g. `.agents/project.md`).
+
+For stable versions (`MAJOR.MINOR.PATCH`), choose the increment from the
+highest-impact change since the relevant previous release, not issue labels
+or commit counts. For example, starting at `2.4.1`:
+
+| Change | Next version |
+| --- | --- |
+| Incompatible public interface change | `3.0.0` |
+| Compatible public functionality or deprecation | `2.5.0` |
+| Compatible bug fix only | `2.4.2` |
+
+Substantial internal improvements may justify a minor release; routine
+maintenance need not trigger a release. For initial development (`0.y.z`),
+the public interface is not yet stable; `1.0.0` establishes it. Optional
+pre-release suffixes (e.g. `2.5.0-alpha.1`, `2.5.0-beta.1`, `2.5.0-rc.1`)
+rank below the corresponding normal release. Build metadata (e.g.
+`2.5.0+build.42`) does not affect precedence. Follow the specification for
+identifier syntax and ordering.
+
+- Follow the project's release cadence; do not automatically bump every PR.
+  Coordinate version changes with the release being prepared.
+- Record meaningful changes in the changelog and document migration steps
+  for breaking changes when applicable. Keep the canonical version, changelog,
+  release tag, artifact version and release notes consistent.
+- Publish only when authorized by the task or established release workflow.
+  See [Git release guidance](git.md#releases) for branch and tag conventions.
+  Do not introduce mandatory versioning tools or CI enforcement.
+
 ## Builds and Releases
 
 - Build from the reviewed source commit using declared runtime and tool versions,
