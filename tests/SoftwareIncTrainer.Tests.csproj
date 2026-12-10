@@ -15,22 +15,22 @@
 
 	<ItemGroup>
 		<Reference Include="Assembly-CSharp">
-			<HintPath>..\lib\SoftwareInc\Assembly-CSharp.dll</HintPath>
+			<HintPath>$(GameLibDir)Assembly-CSharp.dll</HintPath>
 		</Reference>
 		<Reference Include="Assembly-CSharp-firstpass">
-			<HintPath>..\lib\SoftwareInc\Assembly-CSharp-firstpass.dll</HintPath>
+			<HintPath>$(GameLibDir)Assembly-CSharp-firstpass.dll</HintPath>
 		</Reference>
 		<Reference Include="UnityEngine">
-			<HintPath>..\lib\SoftwareInc\UnityEngine.dll</HintPath>
+			<HintPath>$(GameLibDir)UnityEngine.dll</HintPath>
 		</Reference>
 		<Reference Include="UnityEngine.CoreModule">
-			<HintPath>..\lib\SoftwareInc\UnityEngine.CoreModule.dll</HintPath>
+			<HintPath>$(GameLibDir)UnityEngine.CoreModule.dll</HintPath>
 		</Reference>
 		<Reference Include="UnityEngine.TextRenderingModule">
-			<HintPath>..\lib\SoftwareInc\UnityEngine.TextRenderingModule.dll</HintPath>
+			<HintPath>$(GameLibDir)UnityEngine.TextRenderingModule.dll</HintPath>
 		</Reference>
 		<Reference Include="UnityEngine.UI">
-			<HintPath>..\lib\SoftwareInc\UnityEngine.UI.dll</HintPath>
+			<HintPath>$(GameLibDir)UnityEngine.UI.dll</HintPath>
 		</Reference>
 	</ItemGroup>
 

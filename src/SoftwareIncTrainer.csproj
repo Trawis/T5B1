@@ -28,38 +28,38 @@
 
 	<ItemGroup>
 		<Reference Include="Assembly-CSharp">
-			<HintPath>..\lib\SoftwareInc\Assembly-CSharp.dll</HintPath>
+			<HintPath>$(GameLibDir)Assembly-CSharp.dll</HintPath>
 			<Private>False</Private>
 		</Reference>
 		<Reference Include="Assembly-CSharp-firstpass">
-			<HintPath>..\lib\SoftwareInc\Assembly-CSharp-firstpass.dll</HintPath>
+			<HintPath>$(GameLibDir)Assembly-CSharp-firstpass.dll</HintPath>
 			<Private>False</Private>
 		</Reference>
 		<Reference Include="UnityEngine">
-			<HintPath>..\lib\SoftwareInc\UnityEngine.dll</HintPath>
+			<HintPath>$(GameLibDir)UnityEngine.dll</HintPath>
 			<Private>False</Private>
 		</Reference>
 		<Reference Include="UnityEngine.CoreModule">
-			<HintPath>..\lib\SoftwareInc\UnityEngine.CoreModule.dll</HintPath>
+			<HintPath>$(GameLibDir)UnityEngine.CoreModule.dll</HintPath>
 			<Private>False</Private>
 		</Reference>
 		<Reference Include="UnityEngine.TextRenderingModule">
-			<HintPath>..\lib\SoftwareInc\UnityEngine.TextRenderingModule.dll</HintPath>
+			<HintPath>$(GameLibDir)UnityEngine.TextRenderingModule.dll</HintPath>
 			<Private>False</Private>
 		</Reference>
 		<Reference Include="UnityEngine.UI">
-			<HintPath>..\lib\SoftwareInc\UnityEngine.UI.dll</HintPath>
+			<HintPath>$(GameLibDir)UnityEngine.UI.dll</HintPath>
 			<Private>False</Private>
 		</Reference>
 	</ItemGroup>
 
 	<ItemGroup>
-		<Content Include="..\lib\SoftwareInc\Assembly-CSharp-firstpass.dll" />
-		<Content Include="..\lib\SoftwareInc\Assembly-CSharp.dll" />
-		<Content Include="..\lib\SoftwareInc\UnityEngine.CoreModule.dll" />
-		<Content Include="..\lib\SoftwareInc\UnityEngine.dll" />
-		<Content Include="..\lib\SoftwareInc\UnityEngine.UI.dll" />
-		<Content Include="..\lib\SoftwareInc\UnityEngine.TextRenderingModule.dll" />
+		<Content Include="$(GameLibDir)Assembly-CSharp-firstpass.dll" />
+		<Content Include="$(GameLibDir)Assembly-CSharp.dll" />
+		<Content Include="$(GameLibDir)UnityEngine.CoreModule.dll" />
+		<Content Include="$(GameLibDir)UnityEngine.dll" />
+		<Content Include="$(GameLibDir)UnityEngine.UI.dll" />
+		<Content Include="$(GameLibDir)UnityEngine.TextRenderingModule.dll" />
 		<Content Include="..\assets\Localization\credits.txt" />
 	</ItemGroup>
 

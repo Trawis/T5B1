@@ -19,11 +19,16 @@ namespace Trainer_v5.Tests
 		[Fact]
 		public void OnlyTheExactTargetMatches()
 		{
-			Assert.True(GameVersionCheck.IsTarget(2, 1, 8, 42));
-			Assert.False(GameVersionCheck.IsTarget(2, 1, 8, 43));
-			Assert.False(GameVersionCheck.IsTarget(2, 1, 9, 42));
-			Assert.False(GameVersionCheck.IsTarget(2, 2, 8, 42));
-			Assert.False(GameVersionCheck.IsTarget(3, 1, 8, 42));
+			const int type = GameVersionCheck.TargetTypeInt;
+			const int major = GameVersionCheck.TargetMajor;
+			const int minor = GameVersionCheck.TargetMinor;
+			const int revision = GameVersionCheck.TargetRevision;
+
+			Assert.True(GameVersionCheck.IsTarget(type, major, minor, revision));
+			Assert.False(GameVersionCheck.IsTarget(type, major, minor, revision + 1));
+			Assert.False(GameVersionCheck.IsTarget(type, major, minor + 1, revision));
+			Assert.False(GameVersionCheck.IsTarget(type, major + 1, minor, revision));
+			Assert.False(GameVersionCheck.IsTarget(type + 1, major, minor, revision));
 		}
 
 		private static int ConstantOf(string name)

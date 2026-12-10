@@ -5,10 +5,17 @@ namespace Trainer_v5
 	internal static class GameVersionCheck
 	{
 		public const int TargetTypeInt = 2;
+#if SWINCBETA2
+		public const int TargetMajor = 2;
+		public const int TargetMinor = 0;
+		public const int TargetRevision = 4;
+		public const string TargetText = "Beta 2.0.4";
+#else
 		public const int TargetMajor = 1;
 		public const int TargetMinor = 8;
 		public const int TargetRevision = 42;
 		public const string TargetText = "Beta 1.8.42";
+#endif
 
 		public static bool IsTarget(int typeInt, int major, int minor, int revision)
 		{

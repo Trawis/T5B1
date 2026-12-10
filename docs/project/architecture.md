@@ -6,10 +6,17 @@ callbacks, Unity scene events and time events. It uses only public game types
 from the vendored assemblies in `lib/SoftwareInc/`, with no
 reflection or patches. Controls are described in [`features.md`](features.md).
 
-`Helpers.Version` is the release version. `GameVersionCheck` holds the target
-game build (Beta 1.8.42). A different running version is logged, never
-blocked. After refreshing `lib/SoftwareInc/` (including `mcs.dll`), update
-those constants; `GameVersionCheckTests` fails until they match.
+`Helpers.Version` is the release version. The trainer supports Beta 1.8.42
+and Beta 2.0.4. The MSBuild property `GameVersion` (`Beta1` or `Beta2`,
+default `Beta2`, set in `Directory.Build.props`) picks
+`lib/SoftwareInc/<GameVersion>/` and defines the same `SWINC*` symbols the
+game's mod compiler prepends (`SWINCBETA1_8;SWINCBETA1;SWINCBETA` or
+`SWINCBETA2_0;SWINCBETA2;SWINCBETA`). Version differences use `#if SWINCBETA2`;
+keep each branch brace-balanced. `GameCompat` holds shared ones.
+`GameVersionCheck` holds the target for each version; a different running
+version is logged, never blocked. After refreshing a lib folder, update those
+constants; `GameVersionCheckTests` fails until they match. `mcs.dll` is shared
+in `lib/SoftwareInc/`.
 
 ## Components
 
@@ -271,7 +278,7 @@ game shows.
 
 ## Validation
 
-- CI builds and tests `Release` only.
+- CI builds and tests `Release` for Beta1 and Beta2.
 - `Trainer_v5.Tests` (xUnit, `net462`) has two parts:
   - the game-compiler tests: the Workshop injector and `mcs` pipeline, the
     compiler hazards, the DLL-mod type restriction, the exception boundary

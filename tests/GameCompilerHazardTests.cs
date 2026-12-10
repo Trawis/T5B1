@@ -76,6 +76,8 @@ namespace Trainer_v5.Tests
 			"\tpublic static int ReturnsValue() { return 1; }\n" +
 			"}\n";
 
+#if !SWINCBETA2
+		// Beta 2's rewritten injector handles these three shapes; the source still avoids them while Beta 1 is supported.
 		[Fact]
 		public void ACallInAPropertyInitializerIsRejected()
 		{
@@ -104,6 +106,7 @@ namespace Trainer_v5.Tests
 
 			Assert.False(check.Passed);
 		}
+#endif
 
 		[Fact]
 		public void AParameterNamedExCollidesWithTheInjectedCatchVariable()
@@ -143,7 +146,7 @@ namespace Trainer_v5.Tests
 				"\n" +                                              // 13
 				"\tvoid Three()\n" +                                // 14
 				"\t{\n" +                                           // 15
-				"\t\tchar open = '{';\n" +                          // 16
+				"\t\tint open = ;\n" +                              // 16
 				"\t}\n" +                                           // 17
 				"\n" +                                              // 18
 				"\tvoid Four()\n" +                                 // 19

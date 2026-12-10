@@ -1,0 +1,6 @@
+<Project>
+	<PropertyGroup>
+		<GameVersion Condition=" '$(GameVersion)' == '' ">Beta2</GameVersion>
+		<GameLibDir>$(MSBuildThisFileDirectory)lib\SoftwareInc\$(GameVersion)\</GameLibDir>
+	</PropertyGroup>
+</Project>

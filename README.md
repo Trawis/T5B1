@@ -9,12 +9,16 @@ Products and Companies windows.
 
 ## Installation
 
-You need *Software Inc.* Beta 1 on Windows. The trainer targets Beta 1.8.42
-(`GameVersionCheck.TargetText`). Other builds are not supported.
+You need *Software Inc.* Beta 1 or Beta 2 on Windows. The trainer targets
+Beta 1.8.42 and Beta 2.0.4 (`GameVersionCheck.TargetText`). Other builds are
+not supported. Beta 1 support will be dropped once Beta 2 is the game's stable
+release. On Beta 2, Instant Marketing and No Missed Support Tickets are not
+available.
 
 - **Steam Workshop (recommended):** subscribe to the Workshop item. It
   contains the trainer's source, which the game compiles when the mod loads.
-- **DLL:** download `Trainer_v<version>.zip` from
+- **DLL:** download `Trainer_v<version>_Beta1.zip` or
+  `Trainer_v<version>_Beta2.zip` (matching your game version) from
   [GitHub Releases](https://github.com/Trawis/T5B1/releases). Copy
   `Trainer_v5.dll` and the `Trainer.Localization` folder into the game's
   `DLLMods` folder.
@@ -58,6 +62,9 @@ dotnet build SoftwareIncTrainer.sln -c Release
 dotnet format SoftwareIncTrainer.sln --verify-no-changes
 dotnet test SoftwareIncTrainer.sln -c Release
 ```
+
+The build targets Beta 2 by default. Add `-p:GameVersion=Beta1` to build and
+test against Beta 1 (`lib/SoftwareInc/Beta1/`).
 
 The tests also run the game's source injector and compiler on the trainer
 source.

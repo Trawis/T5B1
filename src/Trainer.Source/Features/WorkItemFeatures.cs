@@ -450,6 +450,7 @@ namespace Trainer_v5
 			}
 		}
 
+#if !SWINCBETA2
 		// Refreshing the timestamp keeps Simulate() from ever counting a ticket as missed.
 		internal static void ApplyNoMissedSupportTickets()
 		{
@@ -461,6 +462,7 @@ namespace Trainer_v5
 				}
 			}
 		}
+#endif
 
 		internal static void ApplyAutoResearchStart()
 		{

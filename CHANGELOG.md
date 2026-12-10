@@ -8,6 +8,11 @@ from `Helpers.Version`. All releases target *Software Inc.* Beta 1.
 
 ## [Unreleased]
 
+- Added support for *Software Inc.* Beta 2.0 alongside Beta 1.8. The Workshop
+  item works on both; releases ship `Trainer_v<version>_Beta1.zip` and
+  `Trainer_v<version>_Beta2.zip`. On Beta 2, Instant Marketing says it is not
+  available and No Missed Support Tickets is not shown.
+
 - The trainer no longer changes multiplayer games. Its buttons, the Trainer
   window and F1 show "Not available in multiplayer". Toggles and settings act
   as off, so toggles that undo their changes do so when a multiplayer game

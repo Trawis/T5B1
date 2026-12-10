@@ -98,7 +98,11 @@ namespace Trainer_v5
 				return;
 			}
 
+#if SWINCBETA2
+			product.Userbase = (uint)users;
+#else
 			product.Userbase = users;
+#endif
 			Notification.Popup(string.Format("ProductUsersSet".LocDef("Trainer: Active users for {0} has been setted up!"), product.Name));
 		}
 

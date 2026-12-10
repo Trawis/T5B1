@@ -64,7 +64,9 @@ namespace Trainer_v5
 			rows.Add(new SettingToggleRow(TrainerDomain.Product, "AutoAcceptHostingDeals", "Auto Accept Hosting Deals", SettingKeys.AutoAcceptHostingDeals));
 			rows.Add(new SettingToggleRow(TrainerDomain.Work, "AutoPorting", "Auto Porting", SettingKeys.AutoPorting));
 			rows.Add(new SettingToggleRow(TrainerDomain.Employee, "MoreInspiration", "More Inspiration", SettingKeys.MoreInspiration));
+#if !SWINCBETA2
 			rows.Add(new SettingToggleRow(TrainerDomain.Product, "NoMissedSupportTickets", "No Missed Support Tickets", SettingKeys.NoMissedSupportTickets));
+#endif
 			rows.Add(new SettingToggleRow(TrainerDomain.Company, "NoInsuranceCost", "No Insurance Cost", SettingKeys.NoInsuranceCost));
 			rows.Add(new SettingToggleRow(TrainerDomain.Company, "NoLoanInterest", "No Loan Interest", SettingKeys.NoLoanInterest));
 			rows.Add(new SettingToggleRow(TrainerDomain.Product, "FreeMarketing", "Free Marketing", SettingKeys.FreeMarketing));

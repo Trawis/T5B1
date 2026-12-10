@@ -21,8 +21,9 @@ namespace Trainer_v5.Tests
 	// Text-level checks on the injector's output and on source shapes its compiler mishandles.
 	internal static class InjectedSourceAudit
 	{
-		private static readonly Regex InjectedOpen = new Regex(@"\{[ \t]*\r?\n[ \t]*try \{[ \t]*\r?\n", RegexOptions.Compiled);
-		private static readonly Regex InjectedCatch = new Regex(@"catch\(ModException\) \{throw;\}", RegexOptions.Compiled);
+		// Beta 1 writes "try {" and "{throw;}"; Beta 2 puts the brace on its own line and writes "{ throw; }".
+		private static readonly Regex InjectedOpen = new Regex(@"\{[ \t]*\r?\n[ \t]*try[ \t]*(\r?\n[ \t]*)?\{[ \t]*\r?\n", RegexOptions.Compiled);
+		private static readonly Regex InjectedCatch = new Regex(@"catch\(ModException\) \{ ?throw; ?\}", RegexOptions.Compiled);
 		private static readonly Regex MemberHeader = new Regex(@"\)\s*(:\s*(base|this)\s*\(.*\))?\s*(where\s.*)?$", RegexOptions.Compiled);
 		private static readonly Regex ContainerHeader = new Regex(@"\b(class|struct|interface|enum|namespace)\b", RegexOptions.Compiled);
 		private static readonly Regex Return = new Regex(@"\breturn\b", RegexOptions.Compiled);

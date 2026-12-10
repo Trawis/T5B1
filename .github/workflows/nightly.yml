@@ -21,7 +21,8 @@ jobs:
       name: ${{ steps.version.outputs.name }}
       display_time: ${{ steps.version.outputs.display_time }}
       artifact: ${{ steps.version.outputs.artifact }}
-      zip: ${{ steps.version.outputs.zip }}
+      zip_beta1: ${{ steps.version.outputs.zip_beta1 }}
+      zip_beta2: ${{ steps.version.outputs.zip_beta2 }}
       product_version: ${{ steps.version.outputs.product_version }}
       version: ${{ steps.version.outputs.version }}
       run_number: ${{ steps.version.outputs.run_number }}
@@ -79,7 +80,8 @@ jobs:
               name            = "Trainer Nightly " + [char]0x2014 + " $display"
               display_time    = $display
               artifact        = $asset
-              zip             = "$asset.zip"
+              zip_beta1       = "${asset}_Beta1.zip"
+              zip_beta2       = "${asset}_Beta2.zip"
               product_version = $ProductVersion
               version         = "$ProductVersion-nightly.$stamp.r$RunNumber.a$RunAttempt"
               run_number      = $RunNumber
@@ -117,37 +119,25 @@ jobs:
         with:
           dotnet-version: '8.x'
 
-      - name: Build (Release)
-        if: steps.check.outputs.has_commits == 'true'
-        run: dotnet build SoftwareIncTrainer.sln --configuration Release --no-incremental --property:Version=${{ steps.version.outputs.version }}
-
-      - name: Format
-        if: steps.check.outputs.has_commits == 'true'
-        run: dotnet format SoftwareIncTrainer.sln --verify-no-changes
-
-      - name: Test
-        if: steps.check.outputs.has_commits == 'true'
-        run: dotnet test SoftwareIncTrainer.sln --configuration Release --no-build
-
-      - name: Stage release files
+      # One DLL per supported game version; GameVersion selects lib/SoftwareInc/<version> and its SWINC* symbols.
+      - name: Build, test and package (Beta1)
         if: steps.check.outputs.has_commits == 'true'
         shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Path release | Out-Null
-          Copy-Item src/bin/Release/net46/Trainer_v5.dll release/
-          Copy-Item -Recurse assets/Localization release/Trainer.Localization
+        run: ./.github/scripts/build-package.ps1 -GameVersion Beta1 -Zip "${{ steps.version.outputs.zip_beta1 }}" -Version "${{ steps.version.outputs.version }}"
 
-      - name: Package
+      - name: Build, test and package (Beta2)
         if: steps.check.outputs.has_commits == 'true'
         shell: pwsh
-        run: Compress-Archive -Path release/* -DestinationPath ${{ steps.version.outputs.zip }}
+        run: ./.github/scripts/build-package.ps1 -GameVersion Beta2 -Zip "${{ steps.version.outputs.zip_beta2 }}" -Version "${{ steps.version.outputs.version }}"
 
       - name: Upload artifact
         if: steps.check.outputs.has_commits == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ${{ steps.version.outputs.artifact }}
-          path: ${{ steps.version.outputs.zip }}
+          path: |
+            ${{ steps.version.outputs.zip_beta1 }}
+            ${{ steps.version.outputs.zip_beta2 }}
           if-no-files-found: error
 
   publish:
@@ -230,7 +220,9 @@ jobs:
             - Product version it was built from (`Helpers.Version`, shown in game): ${{ needs.nightly.outputs.product_version }}
             - Assembly and file build version: `${{ needs.nightly.outputs.version }}`; an identifier of this build, not a release version
           target_commitish: ${{ needs.nightly.outputs.commit }}
-          files: ${{ needs.nightly.outputs.zip }}
+          files: |
+            ${{ needs.nightly.outputs.zip_beta1 }}
+            ${{ needs.nightly.outputs.zip_beta2 }}
           draft: true
           prerelease: true
           generate_release_notes: false
@@ -242,7 +234,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           RELEASE_ID: ${{ steps.release.outputs.id }}
-          ASSET_NAME: ${{ needs.nightly.outputs.zip }}
+          ASSET_BETA1: ${{ needs.nightly.outputs.zip_beta1 }}
+          ASSET_BETA2: ${{ needs.nightly.outputs.zip_beta2 }}
         run: |
           # Assets can only be attached while the release is a draft; publishing makes it immutable.
           $release = gh api "repos/$env:GH_REPO/releases/$env:RELEASE_ID" | ConvertFrom-Json
@@ -254,8 +247,10 @@ jobs:
             throw "Release $env:RELEASE_ID is not a draft; refusing to modify it."
           }
 
-          if (-not ($release.assets | Where-Object { $_.name -eq $env:ASSET_NAME -and $_.state -eq 'uploaded' })) {
-            throw "Draft release is missing uploaded asset $env:ASSET_NAME; not publishing."
+          foreach ($asset in @($env:ASSET_BETA1, $env:ASSET_BETA2)) {
+            if (-not ($release.assets | Where-Object { $_.name -eq $asset -and $_.state -eq 'uploaded' })) {
+              throw "Draft release is missing uploaded asset $asset; not publishing."
+            }
           }
 
           gh api --method PATCH "repos/$env:GH_REPO/releases/$env:RELEASE_ID" -F draft=false -F prerelease=true -f make_latest=false
