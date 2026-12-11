@@ -6,17 +6,20 @@ callbacks, Unity scene events and time events. It uses only public game types
 from the vendored assemblies in `lib/SoftwareInc/`, with no
 reflection or patches. Controls are described in [`features.md`](features.md).
 
-`Helpers.Version` is the release version. The trainer supports Beta 1.8.42
-and Beta 2.0.4. The MSBuild property `GameVersion` (`Beta1` or `Beta2`,
-default `Beta2`, set in `Directory.Build.props`) picks
+`Helpers.Version` is the release version. The trainer supports Beta 1 and
+Beta 2. The MSBuild property `GameVersion` (`Beta1` or `Beta2`, default
+`Beta2`, set in `Directory.Build.props`) picks
 `lib/SoftwareInc/<GameVersion>/` and defines the same `SWINC*` symbols the
 game's mod compiler prepends (`SWINCBETA1_8;SWINCBETA1;SWINCBETA` or
 `SWINCBETA2_0;SWINCBETA2;SWINCBETA`). Version differences use `#if SWINCBETA2`;
-keep each branch brace-balanced. `GameCompat` holds shared ones.
-`GameVersionCheck` holds the target for each version; a different running
-version is logged, never blocked. After refreshing a lib folder, update those
-constants; `GameVersionCheckTests` fails until they match. `mcs.dll` is shared
-in `lib/SoftwareInc/`.
+keep each branch brace-balanced. `GameCompat` holds shared ones. `mcs.dll` is
+shared in `lib/SoftwareInc/`.
+
+`GameVersionCheck` holds each version's target as major.minor (Beta 1.8, Beta
+2.0), the same detail as the `SWINC*` symbols; any revision of it matches. A
+different running version is logged, never blocked. After refreshing a lib
+folder to a new minor version, update those constants;
+`GameVersionCheckTests` fails until they match.
 
 ## Components
 
@@ -157,17 +160,20 @@ item holds `Trainer.Source/` (from `src/Trainer.Source/`) and
 `Trainer_v5.dll` and `Trainer.Localization/`.
 
 The Workshop item is the trainer's source. When the game loads it,
-`ModController.InjectTryBlocks` adds `#define` lines, strips comments and
-wraps every method body in `try`/`catch`. The game's C# 6 compiler (`mcs`)
-then builds it. The SDK build cannot predict this, so the source must follow
-these rules:
+`ModController.InjectTryBlocks` adds `#define` lines and wraps every method
+body in `try`/`catch`. Beta 1 also strips comments; Beta 2 rewrote the
+injector as `ModController.TryBlockInjector`, which keeps them. The game's
+C# 6 compiler (`mcs`, the same in both) then builds it. The SDK build cannot
+predict this, so the source must follow these rules while Beta 1 is
+supported. Beta 2's injector handles the rules marked (Beta 1);
+`GameCompilerHazardTests` checks those on Beta 1 only:
 
 - C# 6 only; `mcs` rejects newer syntax.
-- No call in a field or property initializer followed by a property with
-  accessors. The injector mistakes the `(` for a method and rewrites the wrong
-  brace. Assign in a static constructor instead.
-- No `'{'` or `'}'` char literals, and no apostrophe in a string before a
-  comment that contains a brace on the same line.
+- (Beta 1) No call in a field or property initializer followed by a property
+  with accessors. The injector mistakes the `(` for a method and rewrites the
+  wrong brace. Assign in a static constructor instead.
+- (Beta 1) No `'{'` or `'}'` char literals, and no apostrophe in a string
+  before a comment that contains a brace on the same line.
 - No parameter or local named `ex` in a block-bodied method; it collides with
   the injected catch variable.
 - No fields in generic classes or structs (invalid IL at runtime).
@@ -278,7 +284,7 @@ game shows.
 
 ## Validation
 
-- CI builds and tests `Release` for Beta1 and Beta2.
+- CI builds and tests `Release` for Beta 1 and Beta 2.
 - `Trainer_v5.Tests` (xUnit, `net462`) has two parts:
   - the game-compiler tests: the Workshop injector and `mcs` pipeline, the
     compiler hazards, the DLL-mod type restriction, the exception boundary

@@ -11,24 +11,20 @@ namespace Trainer_v5.Tests
 			Assert.Equal(GameVersionCheck.TargetTypeInt, ConstantOf("Type"));
 			Assert.Equal(GameVersionCheck.TargetMajor, ConstantOf("Major"));
 			Assert.Equal(GameVersionCheck.TargetMinor, ConstantOf("Minor"));
-			Assert.Equal(GameVersionCheck.TargetRevision, ConstantOf("Revision"));
-			Assert.Equal(GameVersionCheck.TargetText,
-				"Beta " + GameVersionCheck.TargetMajor + "." + GameVersionCheck.TargetMinor + "." + GameVersionCheck.TargetRevision);
+			Assert.Equal(GameVersionCheck.TargetText, "Beta " + GameVersionCheck.TargetMajor + "." + GameVersionCheck.TargetMinor);
 		}
 
 		[Fact]
-		public void OnlyTheExactTargetMatches()
+		public void OnlyTheTargetMajorAndMinorMatch()
 		{
 			const int type = GameVersionCheck.TargetTypeInt;
 			const int major = GameVersionCheck.TargetMajor;
 			const int minor = GameVersionCheck.TargetMinor;
-			const int revision = GameVersionCheck.TargetRevision;
 
-			Assert.True(GameVersionCheck.IsTarget(type, major, minor, revision));
-			Assert.False(GameVersionCheck.IsTarget(type, major, minor, revision + 1));
-			Assert.False(GameVersionCheck.IsTarget(type, major, minor + 1, revision));
-			Assert.False(GameVersionCheck.IsTarget(type, major + 1, minor, revision));
-			Assert.False(GameVersionCheck.IsTarget(type + 1, major, minor, revision));
+			Assert.True(GameVersionCheck.IsTarget(type, major, minor));
+			Assert.False(GameVersionCheck.IsTarget(type, major, minor + 1));
+			Assert.False(GameVersionCheck.IsTarget(type, major + 1, minor));
+			Assert.False(GameVersionCheck.IsTarget(type + 1, major, minor));
 		}
 
 		private static int ConstantOf(string name)

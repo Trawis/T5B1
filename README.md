@@ -1,8 +1,8 @@
 # Software Inc. Trainer
 
-A trainer (cheat) mod for *Software Inc.* Beta 1. It adds a Trainer Settings
-window with actions and toggles, and buttons above the game's Employees,
-Products and Companies windows.
+A trainer (cheat) mod for *Software Inc.* Beta 1 and Beta 2. It adds a
+Trainer Settings window with actions and toggles, and buttons above the game's
+Employees, Products and Companies windows.
 
 > **Back up your saves.** Some actions are permanent. Trainer settings are
 > stored in the save game.
@@ -10,8 +10,8 @@ Products and Companies windows.
 ## Installation
 
 You need *Software Inc.* Beta 1 or Beta 2 on Windows. The trainer targets
-Beta 1.8.42 and Beta 2.0.4 (`GameVersionCheck.TargetText`). Other builds are
-not supported. Beta 1 support will be dropped once Beta 2 is the game's stable
+Beta 1.8 and Beta 2.0, including their patches (`GameVersionCheck.TargetText`).
+Other builds are not supported. Beta 1 support will be dropped once Beta 2 is the game's stable
 release. On Beta 2, Instant Marketing and No Missed Support Tickets are not
 available.
 
@@ -42,8 +42,8 @@ Every control is described in
 - Many toggles do not undo their changes when switched off. See
   [Switching toggles off](docs/project/features.md#switching-toggles-off).
 - The build uses the vendored game assemblies in
-  `lib/SoftwareInc/`. A game update can break it until they are
-  refreshed.
+  `lib/SoftwareInc/Beta1/` and `lib/SoftwareInc/Beta2/`. A game update can
+  break it until they are refreshed.
 - The Workshop build is compiled by the game's own C# 6 compiler and must
   follow the
   [Workshop source build](docs/project/architecture.md#workshop-source-build)
