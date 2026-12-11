@@ -11,20 +11,40 @@ later releases target Beta 1 and Beta 2.
 
 ## [5.7.0] - 2026-12-11
 
-- Added support for *Software Inc.* Beta 2 alongside Beta 1. The Workshop
-  item works on both; releases ship `Trainer_v<version>_Beta1.zip` and
-  `Trainer_v<version>_Beta2.zip`. On Beta 2, Instant Marketing says it is not
-  available and No Missed Support Tickets is not shown. The game version check
-  now compares major.minor only, so a game patch is no longer reported as a
-  different version.
+- Added support for *Software Inc.* Beta 2 alongside Beta 1. The Workshop item
+  works on both; releases ship `Trainer_v<version>_Beta1.zip` and
+  `Trainer_v<version>_Beta2.zip`.
+- Added buttons above the Products window for the selected product: Set Price,
+  Set Stock, Set Active Users, Fix Product Bugs and Max Awareness.
+- Added buttons above the Companies window for the selected AI company: Adjust
+  AI Funds, Force Bankrupt, Take Over, Make Subsidiary and Set Reputation.
+- Added the Set Business Reputation, Instant Patent, Clean Office Now and Make
+  All Employees Happy Now actions, and a Make Happy button above the
+  Employees window.
+- Added the experimental Auto Instant Patent, Auto Instant Research and Auto
+  Max Followers toggles, and the Amazing Compatibility, Hire Employees, Fire
+  Quietly, Skip 1 Hour, Skip 1 Day and Skip To Hour actions.
+- Fixed More Hosting Deals paying the noon reward again after a reload.
+- Fixed Auto Patent End leaving finished work whose tech can no longer be
+  patented; the game now ends it at no cost.
+- Fixed Unlock and Claim Rewards comparing only the number of rewards instead
+  of the exact rewards.
+- Fixed F1 and F2 not following the Trainer Settings window's actual state.
 - The trainer no longer changes multiplayer games. Its buttons, the Trainer
-  window and F1 show "Not available in multiplayer". Toggles and settings act
-  as off, so toggles that undo their changes do so when a multiplayer game
-  loads.
-- Every confirmed action now re-checks its targets the same way and reports
-  its result in Messages. AI Bankrupt All and Bankrupt now say which
-  companies are going bankrupt. Unlock and Claim Rewards compares the exact
-  rewards, not just their number.
+  window and F1 show "Not available in multiplayer", and toggles act as off.
+- Confirmed actions now re-check their targets before applying and report the
+  result in Messages. AI Bankrupt All and Bankrupt now name the companies
+  going bankrupt.
+- Optimize Team Assignments now previews every change in its confirmation.
+- Set Skills and Set Base Skills now apply to every employee selected in the
+  Employees window; the All selected toggle is removed.
+- Experimental controls now have their own sections in Trainer Settings, which
+  rebuilds when Enable Experimental Features changes.
+- On Beta 2, Instant Marketing is not available and No Missed Support Tickets
+  is not shown.
+- The game version check now compares major.minor only, so a game patch is no
+  longer reported as a different version.
+- More trainer messages are now localized.
 
 ## [5.6.1] - 2026-10-29
 
