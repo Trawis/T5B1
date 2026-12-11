@@ -39,7 +39,13 @@ separately asks for fixes.
    a thin wrapper, or `.agents/project.md` restating managed rules), skills
    under `.agents/skills/` or `.claude/skills/` whose names or purposes
    overlap a managed skill, and differences between the two skill surfaces.
-6. Open project-owned files only when needed to explain a reported mismatch.
+6. For applicable repo-seed automation, report actual caller refs and pack pins
+   or default selection separately from installed/source versions; differing
+   workflow refs alone are not managed drift. Report intentional caller
+   differences as project-owned differences. When diagnosing automation, check
+   relevant setup with authorized read-only access; classify inaccessible
+   evidence as unverifiable. Open other project-owned files only when needed
+   to explain a finding.
 7. Verify each candidate finding before reporting it. Do not report style-only
    points or speculative cleanup.
 

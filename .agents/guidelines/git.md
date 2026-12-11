@@ -52,6 +52,9 @@ the repository clearly uses `develop` or `dev`.
   `feature/215-sync-improvements`); otherwise use
   `feature/<short-kebab-description>` (e.g. `feature/update-readme`). An issue
   is not mandatory. For multiple issues, use the primary issue number.
+- Base dependent PRs on their prerequisites only when repository policy permits;
+  merge prerequisites first, coordinate branch cleanup, then retarget/update and
+  verify the remaining diff, especially after squash merges.
 - Keep commits focused: one logical change each.
 - Default to plain imperative PR titles (e.g. `Improve sync reliability`),
   preferably at most 72 characters, without issue numbers, Conventional
@@ -83,7 +86,7 @@ Merge only when the task asks for it. Pick the method by branch type:
 - Never squash or rebase across the `develop` and `main` boundary. A merge
   commit keeps shared ancestry, so both branches stay in sync.
 - Squash messages use the PR title and a short body. Follow the commit rules
-  above.
+  above; a host-generated PR-number suffix is acceptable.
 - When asked to merge, also delete the merged feature, release, and hotfix
   branch unless the task says to keep it. Never delete `develop`,
   `dev`, `main`, or `master`.
