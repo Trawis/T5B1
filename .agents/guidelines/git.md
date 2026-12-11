@@ -40,13 +40,26 @@ the repository clearly uses `develop` or `dev`.
   `develop` or `dev`. `main` is production. Release and hotfix branches follow
   repository-specific release rules; normal feature PRs must not target `main`.
 - Unknown model: after inspection, branch from the hosted default branch with
-  `feature/<short-kebab-description>` and report the fallback.
+  the default feature naming below and report the fallback.
 
 ## Branches, Commits, and Pull Requests
 
-- Use the discovered branching model and naming conventions.
+- Use the discovered branching model and naming conventions. Unless the
+  repository specifies otherwise, use `feature/` for normal work, including
+  fixes, docs and refactoring. Search existing issues before starting work.
+  When an associated issue exists, use
+  `feature/<issue-number>-<short-kebab-description>` (e.g.
+  `feature/215-sync-improvements`); otherwise use
+  `feature/<short-kebab-description>` (e.g. `feature/update-readme`). An issue
+  is not mandatory. For multiple issues, use the primary issue number.
 - Keep commits focused: one logical change each.
-- Keep PR titles and descriptions concise and use the repository template.
+- Default to plain imperative PR titles (e.g. `Improve sync reliability`),
+  preferably at most 72 characters, without issue numbers, Conventional
+  Commit prefixes, emojis or trailing punctuation. Use the repository template
+  and put issue references in the body: `Closes #123` only if fully resolved,
+  otherwise a non-closing reference. Reference other relevant issues there too.
+- Automated branches and PRs are exempt from these naming and title defaults;
+  preserve their configured identities.
 - Commit, push, open a PR, merge, or delete a branch only when the task asks
   for it.
 - Never force-push a long-lived branch, bypass protection, auto-merge, or approve your own PR.
@@ -87,19 +100,34 @@ Merge only when the task asks for it. Pick the method by branch type:
 
 ## Releases
 
-Create release branches, tags, and version bumps only when the task asks.
+Follow the project's release policy and [versioning guidance](ci-cd.md#versioning).
+Create release branches, bump versions, tag or publish only with explicit
+authorization or through an established authorized release workflow. Normal
+implementation work alone does not authorize a release.
 
-- GitFlow release: branch `release/<version>` from `develop`. Allow only
-  fixes, the version bump, and the changelog. Open a PR to `main` and merge
-  with a merge commit. Tag the merge commit `v<version>`. Merge `main` back
-  into `develop` with a merge commit, then delete the release branch.
-- GitFlow hotfix: branch `hotfix/<short-kebab-description>` from `main`. Open a
-  PR to `main` and merge with a merge commit. Tag a patch version. Merge `main`
-  back into `develop`, or into the open `release/*` branch if one exists.
-- GitHub Flow: release from `main` by tagging it. Add a release branch only if
-  the repository already uses them.
-- Use semantic versions when the project has a versioned public interface.
-  Keep the version, changelog, and tag consistent.
+Use the discovered production and development branch names. Default to
+`v<version>` for release tags (e.g. `v2.5.0`); the `v` is not part of the
+SemVer value. Follow established project or ecosystem tag conventions instead
+when they differ.
+
+- GitFlow release: branch `release/<version>` (e.g. `release/2.5.0`) from
+  `develop`. Keep release branches version-based, not issue-based. Allow only
+  stabilization fixes, the version bump, and the changelog. Open a PR to
+  `main` and merge with a merge commit. Tag the merge commit, merge `main`
+  back into `develop` with a merge commit, then delete the release branch.
+- GitFlow hotfix: branch from `main` using
+  `hotfix/<issue-number>-<short-kebab-description>` when an associated issue
+  exists (e.g. `hotfix/228-fix-startup`), otherwise
+  `hotfix/<short-kebab-description>`. Open a PR to `main` and merge with a
+  merge commit. Tag the appropriate compatible patch release; do not treat a
+  breaking change as a patch. Merge `main` back into `develop`, or into the
+  open `release/*` branch if one exists.
+- GitHub Flow: release from a reviewed `main` commit using the established
+  release trigger (e.g. tag `v2.5.0` after validation). Add a release branch
+  only if the repository already uses them.
+
+Keep release tags immutable. Follow `ci-cd.md` for artifact validation, build
+provenance and release permissions.
 
 Before opening a PR, confirm the source and target branches still match the
 discovered model. A wrong branch family or wrong PR target is blocking.

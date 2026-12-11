@@ -1,0 +1,36 @@
+namespace Trainer_v5
+{
+	internal enum SkillOutcome
+	{
+		None = 0,
+		Partial = 1,
+		All = 2
+	}
+
+	internal static class SkillEdit
+	{
+		public const int MinStars = -3;
+		public const int MaxStars = 3;
+
+		// A zero change is rejected; the game clamps each specialization to 0..3 stars.
+		public static bool IsValidStars(int stars)
+		{
+			return stars != 0 && stars >= MinStars && stars <= MaxStars;
+		}
+
+		public static bool TryParseStars(string input, out int stars)
+		{
+			return InputHelper.ParseInt(input ?? string.Empty, out stars) && IsValidStars(stars);
+		}
+
+		public static SkillOutcome Outcome(int applied, int total)
+		{
+			if (applied <= 0 || total <= 0)
+			{
+				return SkillOutcome.None;
+			}
+
+			return applied >= total ? SkillOutcome.All : SkillOutcome.Partial;
+		}
+	}
+}

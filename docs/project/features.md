@@ -1,193 +1,196 @@
 # Features
 
-Current user-visible features. Open the trainer with the **Trainer** button
-(or F1; F2 closes it). The window has three tabs and reopens on the tab last
-used in the running game: **Actions** (the buttons below, in Company, Employee,
-Product, Work and Environment sections), **Toggles** (the toggles below, in
-Employee, Environment, Work, Company and Product sections; the page scrolls
-when the screen is short) and **Settings** (the two efficiency dropdowns and
-Discord). Switching tabs runs nothing and keeps typed and selected values. On
-the Actions tab the *Product Name Here* input box, first in the Product section,
-supplies the product name for the product actions. Set Product Price, Stock and Active
-Users match the name exactly across every company (player and AI) and report a
-conflict instead of guessing when several products share it; Max Followers,
-Max Followers (Old) and Fix Bugs only look at your own company's work items.
+**F1** or the **Trainer** button opens Trainer Settings. F1 also brings an open
+window to the front. **F2** closes it. The window reopens on the last tab used.
 
-## Buttons
+- **Actions**: one-shot buttons by domain. The *Product Name Here* box at the
+  top of the Product section names the product for product actions.
+- **Toggles**: settings saved with the game that act while on.
+- **Settings**: Efficiency and Lead Efficiency (Default, 100%–8000%) and
+  Discord.
 
-Applied once when clicked. All but Discord are on the Actions tab; Discord is on
-the Settings tab.
+Typed names must match exactly. Product actions search every company.
+Company actions refuse a name shared by several companies. A target is taken
+when the button is pressed. The change applies only if it still exists when
+the dialog is answered.
 
-|  Feature               | Parameters             | Description                                                 |
-|:----------------------:|:----------------------:|:-----------------------------------------------------------:|
-| Add Money              | Amount                 | Adds money to your company (Deals category)                 |
-| Add AI Funds           | Company Name, Amount   | Adds money to the specified AI company (Deals category)     |
-| Max Followers          | Product Name           | Fills the followers of your active (not paused) in-development product to its current cap |
-| Max Followers (Old)    | Product Name           | Adds a billion followers on every click, no limits |
-| Takeover Company       | Company Name           | Buys out the specified company                              |
-| Subsidiary Company     | Company Name           | Specified company becomes your company's subsidiary         |
-| Bankrupt               | Company Name           | Marks the specified AI company as going bankrupt after a Yes/No confirmation naming the company; one-way, and your own company and its subsidiaries are not accepted |
-| AI Bankrupt All        | None                   | After a Yes/No confirmation showing how many AI companies are affected, marks every simulated AI company as going bankrupt except your own company and companies you own (subsidiaries); with none left it only says so |
-| Fix Bugs               | Product Name           | Fixes all bugs of your product with that name that is in beta |
-| Instant Research       | None                   | Immediately completes all of your currently active, unfinished research |
-| Instant Porting        | None                   | Immediately completes your active porting work, one target platform at a time |
-| Instant Marketing      | None                   | Immediately completes your active press release campaigns (other campaign types run continuously and have no completion to force) |
-| Transfer Offshore Funds | None                  | Moves your entire offshore account balance into your company's main balance |
-| Optimize Team Assignments | None                 | Reassigns single-team design documents, marketing campaigns, and porting work to whichever of your existing teams best matches the relevant role; leaves multi-team, lead-committed, and AI-managed work untouched |
-| Set Product Price      | Product Name, Amount   | Sets the price of the exact-matching product (player or AI company) |
-| Set Product Stock      | Product Name, Amount   | Sets the physical stock of the exact-matching product (player or AI company) |
-| Set Active Users       | Product Name, Amount   | Sets the active users of the exact-matching product (player or AI company) |
-| Sell products stock    | None                   | Stock of products with no active users is sold at half price|
-| Max Reputation         | None (confirmation)    | Maxes business reputation across all categories after a Yes/No confirmation |
-| Max market recognition | None                   | Maxes market recognition for all software types/categories  |
-| Max Skill of employees | None                   | Maxes skills, specializations, and lead specializations     |
-| Reset age of employees | None                   | Resets every employee to the youngest age                   |
-| Days per month         | Amount                 | Changes days per month (requires restart)                   |
-| Clear all loans        | None                   | Removes all loans without repaying them, after a Yes/No confirmation showing the loan count; with none it only says so |
-| Extend Deadline        | None                   | Extends every contract deadline by one year                 |
-| Unlock all furniture   | None                   | Unlocks all furniture                                       |
-| Unlock all space       | None                   | Unlocks all plots of land                                   |
-| Unlock and Claim Rewards | None                 | Completes and claims all task rewards, after a Yes/No confirmation showing how many are still open; with none it only says so |
-| Discord                | None                   | Opens the Discord invite message                            |
+⚠ marks a Yes/No confirmation that names the scope. No, Esc or closing
+changes nothing.
 
-## Dropdowns
+In multiplayer games the trainer changes nothing. Every button, including the
+Trainer button and F1, shows "Not available in multiplayer". Toggles and
+settings act as off; toggles that undo their changes do so.
 
-On the Settings tab.
+## Actions
 
-- **Efficiency**: Default, 100%-8000%; sets effectiveness for non-lead
-  employees.
-- **Lead Efficiency**: Default, 100%-8000%; sets effectiveness for lead
-  employees.
+| Action | Input | Effect |
+|---|---|---|
+| Add Money | Amount | Adds money to your company |
+| Adjust AI Funds | Company, amount | Adds to an AI company's money, or ⚠ subtracts. Subtracting more than it has bankrupts it at once |
+| Takeover Company | Company | Buys out the company |
+| Subsidiary Company | Company | Makes the company your subsidiary |
+| Bankrupt ⚠ | Company | Marks an AI company as going bankrupt. One-way. Not your company or its subsidiaries |
+| AI Bankrupt All ⚠ | – | Same for every AI company except yours and your subsidiaries |
+| Clear all loans ⚠ | – | Removes all loans without repaying them |
+| Transfer Offshore Funds | – | Moves the offshore balance into your company's money |
+| Max Reputation ⚠ | – | Maxes business reputation in every category |
+| Set Business Reputation | 0–6 stars | Sets your business reputation |
+| Days per month | Amount | Changes days per month (restart needed) |
+| Unlock and Claim Rewards ⚠ | – | Completes and claims all task rewards |
+| Max skill of employees | – | Maxes skills, specializations and lead specializations |
+| Reset age of employees | – | Resets every employee to the youngest age |
+| Make All Employees Happy Now ⚠ | – | Removes negative, lawsuit and quit thoughts, clears complaints, maxes job satisfaction and adds Love Work. Removed thoughts are not restored |
+| Set Product Price / Stock / Active Users | Product, amount | Sets the value of the named product (any company) |
+| Max Followers | Product | Fills your unpaused in-development product's followers to the game's cap |
+| Max Followers (Old) | Product | Adds a billion followers per click, with no cap |
+| Max Market Recognition | – | Maxes market recognition for all software types |
+| Instant Marketing | – | Completes your active press releases. Beta 1 only; on Beta 2 it says it is not available |
+| Sell products stock | – | Sells the stock of products with no active users at half price |
+| Fix Bugs | Product | Fixes all bugs of your product in beta |
+| Instant Research | – | Completes your active research. Skips outdated research: a later year is on the market or already yours |
+| Instant Patent | – | Files your patent work and pays the game's price. Skips expired, owned, unpatentable, multiplayer-deal or unaffordable work |
+| Instant Porting | – | Completes your active porting work |
+| Optimize Team Assignments ⚠ | – | Moves single-team design, marketing and porting work to your best team. The question previews every change and skip |
+| Extend Deadline | – | Adds one year to every contract deadline |
+| Unlock all furniture | – | Unlocks all furniture |
+| Unlock all space | – | Unlocks all plots |
+| Clean Office Now | – | Removes floor dirt once from the rooms your company uses |
+| Discord | – | Shows the Discord invite (Settings tab) |
 
 ## Toggles
 
-Active for as long as they are enabled. Toggles are saved with the save game.
+| Toggle | Effect |
+|---|---|
+| Disable Needs / Disable Stress | Employees have no needs / no stress |
+| Free Employees / Free Staff | You do not pay employees / staff |
+| Full Satisfaction | Employees are fully satisfied; negative thoughts are cleared |
+| Lock Age of Employees | Employees do not age |
+| No Vacation | Employees do not take vacations |
+| No Sickness | Employees do not fall ill |
+| No Education Cost | Education is free |
+| Increase Walk Speed | Employees walk faster |
+| Increase Bookshelf Skill | Bookshelves give more skill |
+| More Inspiration | Inspiration has no cooldown |
+| Auto Research Start | Starts research for available tech levels |
+| Auto Design End | Promotes finished design documents |
+| Auto Contract Progression | Promotes contract work after design and development; QA and release stay manual |
+| Auto Research End | Finishes research and files patents |
+| Auto Patent End | Files finished patent work like Instant Patent; skipped work is retried every minute. Finished work whose tech can no longer be patented is ended with the game's notice, at no cost |
+| Auto Porting | Advances your active porting work |
+| Disable Force Pause / Disable Force Freeze | The game does not force-pause / force-freeze |
+| Digital Distribution Monopol | Shuts down rival distribution platforms |
+| Free Print / Increase Print Speed | Printing is free / faster |
+| Increase Courier Capacity | Couriers carry more boxes |
+| More Hosting Deals | Adds hosting deals and rewards; the reward is paid at noon |
+| Auto Accept Hosting Deals | Accepts valid deals waiting in the deal list; skips rejected or filtered offers |
+| No Missed Support Tickets | Support tickets never expire. Beta 1 only; not shown on Beta 2 |
+| Free Marketing | Refunds daily budget-based marketing spend |
+| Reduce Internet Cost | Halves ISP cost |
+| No Server Cost | Servers are free |
+| No Insurance Cost | Refunds the daily insurance bill |
+| No Loan Interest | Refunds the interest part of loan payments |
+| No Offshore Heat | Keeps offshore heat at zero |
+| No Founder Dividends | Refunds the founder share of dividends |
+| Unlimited Subsidiaries | No limit on subsidiaries |
+| Disable Fire Inspection | Removes fire inspectors and passes inspections |
+| Disable Fires | Prevents and puts out fires |
+| Disable Burglars | Removes burglars (on enabling and monthly) |
+| Disable Furniture Stealing | Furniture cannot be stolen |
+| Full Environment | Rooms get maximum furniture environment |
+| Full Sun Light | Rooms are fully lit |
+| Lock Temperature To 21 | Room temperature stays at 21 °C |
+| No Maintenance | Furniture never needs maintenance |
+| Noise Reduction | Furniture and employees make no noise |
+| Rooms Never Dirty | Rooms stay clean and odourless |
+| Free Water & Electricity | Water, electricity and gas are free |
+| Force Lights | Building and street lights stay on |
+| Show Room Ceilings | Rooms show a ceiling |
 
-|  Feature                    | Description                                                   |
-|:---------------------------:|:------------------------------------------------------------:|
-| Disable Needs               | Employees have no needs                                      |
-| Disable Stress              | Employees have no stress                                     |
-| Free Employees              | You do not pay your employees                                |
-| Free Staff                  | You do not pay your staff                                    |
-| Full Satisfaction           | Employees are fully satisfied and negative thoughts clear    |
-| Lock Age of Employees       | Employees do not age                                         |
-| No Vacation                 | Employees do not go on vacation                              |
-| No Sickness                 | Employees do not fall ill                                    |
-| Auto Research Start         | Automatically starts research for available tech levels      |
-| Digital Distribution Monopol| Shuts down rival digital distribution platforms              |
-| Disable Fire Inspection     | Removes fire inspectors and passes inspections               |
-| Full Environment            | Rooms have maximum furniture environment                     |
-| Full Sun Light              | Rooms are fully lit                                          |
-| Lock Temperature To 21      | Room temperatures are locked to 21 C                         |
-| No Maintenance              | Furniture never needs maintenance                            |
-| Noise Reduction             | Furniture and employees produce no noise                     |
-| Rooms Never Dirty           | Rooms are always clean and odorless                          |
-| No Education Cost           | Education is free                                            |
-| Disable Fires               | Prevents and extinguishes fires                              |
-| Disable Burglars            | Removes burglars that are present and any that appear (on enabling and every month) |
-| Auto Design End             | Automatically promotes finished design documents             |
-| Auto Contract Progression   | Automatically promotes contract work once its design/development is finished; QA, bug-fixing, and release stay manual |
-| Auto Research End           | Automatically finishes research and files patents            |
-| Auto Patent End             | Automatically completes finished patents                     |
-| Increase Walk Speed         | Employees walk faster                                        |
-| Disable Furniture Stealing  | Furniture cannot be stolen                                   |
-| Free Print                  | Printing has no cost                                         |
-| Free Water & Electricity    | Water, electricity, and gas are free                         |
-| Increase Bookshelf Skill    | Bookshelves provide more skill                               |
-| Increase Courier Capacity   | Couriers can carry more boxes                                |
-| Increase Print Speed        | Printers print faster                                       |
-| More Hosting Deals          | Generates extra hosting deals and rewards                    |
-| Reduce Internet Cost        | Halves ISP cost                                             |
-| No Server Cost              | Servers are free                                            |
-| Disable Force Pause         | Prevents the game from force-pausing                         |
-| Disable Force Freeze        | Prevents the game from force-freezing                        |
-| Auto Accept Hosting Deals   | Accepts valid server deals that are waiting in the deal list; offers you rejected or filtered out are skipped, and nothing is accepted if the list cannot be identified |
-| Auto Porting                | Automatically advances your active porting work toward completion |
-| More Inspiration            | Inspiration can be used without cooldown                     |
-| Force Lights                | Building and street lights stay on regardless of time of day |
-| Show Room Ceilings          | Rooms render a ceiling mesh instead of being open from above |
-| Unlimited Subsidiaries      | Removes the limit on how many companies you can take over as subsidiaries |
-| No Missed Support Tickets   | Your support tickets never age out and count as missed        |
-| No Insurance Cost           | Refunds your daily content insurance bill; coverage and rates are unaffected |
-| No Loan Interest            | Refunds the interest portion of your monthly loan payments; principal repayment continues normally |
-| Free Marketing               | Refunds your daily budget-based marketing spend; press releases and follower campaigns are unaffected |
-| No Offshore Heat             | Clears offshore account heat every frame, preventing it from reaching the audit threshold |
-| No Founder Dividends         | Refunds the founder-share portion of your monthly dividend payout; other shareholders are unaffected |
+### Switching toggles off
 
-## Experimental options and retired settings
+These toggles undo their changes: No Education Cost, Free Print, Full
+Environment, Full Sun Light, Increase Walk Speed, Increase Courier Capacity,
+Increase Print Speed, Reduce Internet Cost, Force Lights, Show Room Ceilings
+and Unlimited Subsidiaries. The others stop but leave their changes:
 
-The game's Options screen lists the trainer under its mods and offers *Enable
-Experimental Features*, off by default. The choice is stored by the game in the
-mod's own `DLLMods/<mod>Setting.txt`, applies to every save game and is not
-saved in one. Turning it on shows additional, unfinished toggles on the Toggles
-page of Trainer Settings (currently *No Forgetful Skill Loss*, off until you
-switch it on); the window shows them the next time it is created, that is, in
-the next loaded game. Turning the option off switches all of them off, and a
-save that still has one on is cleared when its game is ready. The Trainer
-Settings window has no Experimental toggle and no Test button.
+| Toggle | What stays |
+|---|---|
+| Free Employees | Salaries and demands stay at 0 (saved) |
+| Lock Age of Employees | Shifted birth dates (saved) |
+| No Vacation | Postponed vacations; called-back employees stay |
+| Full Satisfaction | Cleared negative thoughts |
+| No Missed Support Tickets | Reset ticket ages |
+| No Maintenance | Repairs (saved); raised chair comfort until reload |
+| Increase Bookshelf Skill, Free Water & Electricity, Noise Reduction, Disable Furniture Stealing, Disable Fires | Furniture values until the save is reloaded |
+| Auto toggles, Auto Accept Hosting Deals, More Hosting Deals | Promoted, started, finished, patented or accepted work, and added deals |
+| Digital Distribution Monopol | Closed rival platforms |
+| Disable Burglars, Disable Fire Inspection | Removed burglars and inspectors; inspection stays passed until the game changes it |
+| Refund toggles | Money already refunded |
+| Other toggles | Last values until the game writes them again |
 
-*No Forgetful Skill Loss* (experimental, not tested in the game): every month,
-and once when switched on, the loss timer of Forgetful employees that is due
-within 3 months is pushed 12 months ahead, so they keep their specialization
-stars and the game skips the loss popup. A timer already pushed ahead stays
-pushed and is saved with the employee; lost stars are never restored.
+## Toolbar buttons
 
-The same Options screen offers *Debug Logging*, off by default and independent
-of the experimental switch. When on, extra `Trainer [debug]:` trace lines (toggle
-changes, retries, game ready and per-game resets) are written to the dev console
-only; errors and warnings are always logged. It is stored in the same
-`DLLMods/<mod>Setting.txt` and applies to every save game.
+These buttons act on the rows selected in the game's own lists. Anything else
+selected only shows a message.
+
+**Employees window.** Single-employee editors need exactly one selected
+employee.
+
+| Button | Effect |
+|---|---|
+| Trait | Toggles the employee's traits |
+| Demand | Toggles a lead's design demands |
+| LeadSpec | Sets lead specialization values per software type |
+| Inspiration | Sets inspiration (0–2) |
+| Founder ⚠ | Turns Founder on or off. A founder is unpaid and cannot be fired |
+| Skills | For every selected employee: Set Skills (stars −3 to 3) and Set Base Skills (0–1, also raises the skill ceiling) |
+| Make Happy ⚠ | Make All Employees Happy Now for the selected employees |
+
+**Products window.** Exactly one of your software products (not an add-on,
+framework, archived or foreign product).
+
+| Button | Effect |
+|---|---|
+| Set Price / Set Stock / Set Active Users | As the Actions buttons, for that product |
+| Fix Product Bugs | Removes every remaining bug of the released product |
+| Max Awareness | Sets awareness to the category maximum once; it then fades normally |
+
+**Companies window.** Exactly one AI company that is not yours, not your
+subsidiary and not already going bankrupt.
+
+| Button | Effect |
+|---|---|
+| Adjust AI Funds | As the action |
+| Force Bankrupt ⚠ | As Bankrupt |
+| Take Over | As Takeover Company |
+| Make Subsidiary | As Subsidiary Company |
+| Set Reputation | Sets the company's business reputation stars |
+
+## Options screen
+
+The game's Options screen has two trainer switches. Both are off by default
+and stored in `DLLMods/<mod>Setting.txt`, not in saves.
+
+- **Enable Experimental Features** shows the controls below. Turning it off
+  switches the experimental toggles off.
+- **Debug Logging** writes extra `Trainer [debug]:` lines to the dev console.
 
 Retired settings (Reduce Box Price, Auto Max Market Share, More Creativity,
-Reduce Expansion Cost and the former Experimental toggle) have no control and
-no behavior; a value stored for them in an older save is ignored.
+Reduce Expansion Cost, the old Experimental toggle) have no control. Values in
+older saves are ignored.
 
-## Switching toggles off
+## Experimental
 
-Switching a toggle off stops its effect from being applied again. Only these
-toggles also undo what they changed: No Education Cost, Free Print, Full
-Environment, Full Sun Light, Increase Walk Speed, Increase Courier Capacity,
-Increase Print Speed and Reduce Internet Cost. Force Lights, Show Room
-Ceilings and Unlimited Subsidiaries follow the setting directly. Every other
-toggle leaves its changes as described below. "Not captured" means the original
-value is not recorded, so the trainer cannot put it back.
+Not tested in the game. Shown in an Experimental section of the Actions and
+Toggles tabs.
 
-|  Toggle                      | After switching off                                           |
-|:----------------------------:|:-------------------------------------------------------------|
-| Increase Bookshelf Skill     | Bookshelves keep the boosted aura value; the original per-bookshelf value is not captured. The value is not part of the furniture's save data, so loading the save drops it |
-| No Maintenance               | Chairs raised to high comfort keep it (previous comfort not captured; not saved, so a reload drops it); furniture that was repaired stays repaired (quality is saved) |
-| Free Water & Electricity     | Furniture water and wattage stay at 0 (previous values not captured; not saved, so a reload drops them); the water, electricity and gas bills are written by the game again |
-| Noise Reduction              | Furniture base noisiness stays at 0 (not captured; not saved, so a reload drops it); the noise values the game recalculates and employee noisiness are written by the game again |
-| Disable Furniture Stealing   | Furniture stays unstealable (not saved, so a reload drops it) |
-| Disable Fires                | The fire-starting chance of furniture stays at 0 (not saved, so a reload drops it); fires already put out stay out |
-| Free Employees               | Salaries and salary demands stay at 0 and employees no longer negotiate salary; the previous values are not captured and are saved with the employee |
-| Lock Age of Employees        | Employee birth dates stay shifted; ages are not restored |
-| No Forgetful Skill Loss      | Timers already pushed ahead stay pushed and are saved with the employee (previous values not captured), so the Forgetful loss happens later than the game would have; lost stars are never restored |
-| No Vacation                  | Next vacation dates stay pushed back and employees already called back from vacation stay back; the game sets new vacation dates through its own scheduling, when not determined |
-| Full Satisfaction            | Cleared negative thoughts stay cleared; job satisfaction is written by the game again |
-| No Missed Support Tickets    | Ticket ages stay reset |
-| Auto Design End, Auto Contract Progression, Auto Research Start, Auto Research End, Auto Patent End, Auto Porting, Auto Accept Hosting Deals | Work already promoted, started, finished, patented or accepted stays so |
-| More Hosting Deals           | Deals and rewards already added stay; on loading a game, hosting offers that older builds left without a visible company are corrected (see architecture.md) |
-| Digital Distribution Monopol | Rival platforms already closed or removed stay closed; nothing in the game's code reopens an AI company's platform |
-| Disable Burglars, Disable Fire Inspection | Removed burglars and inspectors stay removed; fire inspection stays marked as passed until the game next writes that flag |
-| No Insurance Cost, No Loan Interest, Free Marketing, No Founder Dividends | Money already refunded stays refunded |
-| Disable Needs, Disable Stress, Lock Temperature To 21, Rooms Never Dirty, No Sickness, More Inspiration, No Offshore Heat, No Server Cost, Free Staff, Disable Force Pause, Disable Force Freeze | The last applied values stay until the game writes them again; how soon that happens is not determined. Sickness, dirt and similar states already cleared stay cleared |
-
-## Employee editing
-
-The extra buttons above the game's Employees window edit the one employee
-selected in its list; with none or several selected the single-employee actions
-(including the Trait, Demand and LeadSpec editors) only show a message and open
-nothing. **Skills** needs at least one selected employee to open and edits that
-employee; with several selected it opens too, and its **All selected** option
-(off at every opening) applies a write to every selected employee instead.
-
-|  Feature       | Description                                                        |
-|:--------------:|:-----------------------------------------------------------------:|
-| Set Skills     | Changes specialization stars by -3 to 3 (not 0; the game keeps 0 to 3 stars) for selected roles/specs |
-| Set Base Skills| Sets base role skill (0 to 1.0); also raises the employee skill ceiling to 1.0 |
-| Trait          | Toggles an employee's traits                                       |
-| Demand         | Toggles a lead's design demands                                    |
-| LeadSpec       | Sets lead specialization values per software type                  |
-| Inspiration    | Sets an employee's inspiration (0 to 2.0)                          |
-| Founder        | Turns an employee's Founder flag on or off (a founder is unpaid and cannot be fired) after a Yes/No confirmation naming the employee and both states |
+| Control | Type | Effect |
+|---|---|---|
+| No Forgetful Skill Loss | Toggle | Monthly, pushes the loss timer of Forgetful employees 12 months ahead. Pushed timers are saved; lost stars are not restored |
+| Auto Instant Patent | Toggle | Instant Patent every minute, without a message |
+| Auto Instant Research | Toggle | Instant Research every minute, without a message |
+| Auto Max Followers | Toggle | Max Followers every hour for your unpaused beta products |
+| Amazing Compatibility ⚠ | Action | Raises every personality pair below 2 to 2. **Permanent in this save and its autosaves. No undo. Back up first.** |
+| Hire Employees ⚠ | Action | Hires 1–10 medium-wage candidates of one role through the game's hiring steps and pays their upfront demands. Skips candidates your reputation or money cannot cover |
+| Fire Quietly ⚠ | Action | Fires the one employee selected in the Employees window like the game does (severance, hiring reputation, stats), but teammates get no "teammate fired" mood. Not for founders. Refused when the employee could sue for negligence; use the game's Fire button then. **Permanent** |
+| Skip 1 Hour, Skip 1 Day ⚠, Skip To Hour ⚠ | Action | Advances the clock hour by hour through the game's updates, so salaries, bills, deadlines and autosaves happen. Staff in the office do no work during skipped hours. Refused while the game holds time |

@@ -1,0 +1,13 @@
+<Project>
+	<!-- The same symbols the game's ModController.InjectTryBlocks prepends to every Workshop source file. -->
+	<PropertyGroup Condition=" '$(GameVersion)' == 'Beta1' ">
+		<DefineConstants>$(DefineConstants);SWINCBETA1_8;SWINCBETA1;SWINCBETA</DefineConstants>
+	</PropertyGroup>
+	<PropertyGroup Condition=" '$(GameVersion)' == 'Beta2' ">
+		<DefineConstants>$(DefineConstants);SWINCBETA2_0;SWINCBETA2;SWINCBETA</DefineConstants>
+	</PropertyGroup>
+
+	<Target Name="CheckGameVersion" BeforeTargets="BeforeBuild">
+		<Error Condition=" '$(GameVersion)' != 'Beta1' And '$(GameVersion)' != 'Beta2' " Text="GameVersion must be Beta1 or Beta2, not '$(GameVersion)'." />
+	</Target>
+</Project>

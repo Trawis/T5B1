@@ -1,0 +1,86 @@
+using System.Collections.Generic;
+using OrbCreationExtensions;
+
+namespace Trainer_v5
+{
+	public static class Extensions
+	{
+		private static readonly HashSet<string> _loggedUnregisteredKeys;
+
+		static Extensions()
+		{
+			_loggedUnregisteredKeys = new HashSet<string>();
+		}
+
+		public static bool Get(this Dictionary<string, bool> settings, ToggleKey key) => settings.Get(key.Key);
+
+		public static void Set(this Dictionary<string, bool> settings, ToggleKey key, bool value) => settings.Set(key.Key, value);
+
+		public static void Toggle(this Dictionary<string, bool> settings, ToggleKey key) => settings.Set(key.Key, !settings.Get(key.Key));
+
+		public static object Get(this Dictionary<string, object> settings, StoreKey key) => settings.Get(key.Key);
+
+		public static void Set(this Dictionary<string, object> settings, StoreKey key, object value) => settings.Set(key.Key, value);
+
+		public static int GetIndex(this Dictionary<string, object> items, Dictionary<string, object> settings, StoreKey key)
+		{
+			var stored = settings.Get(key);
+			return stored == null ? 0 : items.FindIndex(x => x.Value.MakeFloat() == stored.MakeFloat());
+		}
+
+		public static bool Get(this Dictionary<string, bool> settings, string key)
+		{
+			bool value;
+			if (settings.TryGetValue(key, out value))
+			{
+				return value;
+			}
+
+			LogUnregisteredKey("Get", key);
+			return false;
+		}
+
+		public static object Get(this Dictionary<string, object> settings, string key)
+		{
+			object value;
+			if (settings.TryGetValue(key, out value))
+			{
+				return value;
+			}
+
+			LogUnregisteredKey("Get", key);
+			return null;
+		}
+
+		public static void Set(this Dictionary<string, bool> settings, string key, bool value)
+		{
+			if (!settings.ContainsKey(key))
+			{
+				LogUnregisteredKey("Set", key);
+				return;
+			}
+
+			settings[key] = value;
+		}
+
+		public static void Set(this Dictionary<string, object> settings, string key, object value)
+		{
+			if (!settings.ContainsKey(key))
+			{
+				LogUnregisteredKey("Set", key);
+				return;
+			}
+
+			settings[key] = value;
+		}
+
+		private static void LogUnregisteredKey(string source, string key)
+		{
+			string message = string.Format("{0}: setting key '{1}' is not registered - check for a typo in the key name. Falling back to the default value.", source, key);
+			if (_loggedUnregisteredKeys.Add(message))
+			{
+				message.Log();
+			}
+		}
+	}
+}

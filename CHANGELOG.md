@@ -4,7 +4,27 @@ All meaningful user-facing and developer-facing changes to the trainer are
 documented in this file.
 
 Newest entries first. Dates use `YYYY-MM-DD`. Versions use the semantic version
-from `Helpers.Version`. All releases target *Software Inc.* Beta 1.
+from `Helpers.Version`. Releases up to 5.6.1 target *Software Inc.* Beta 1;
+later releases target Beta 1 and Beta 2.
+
+## [Unreleased]
+
+## [5.7.0] - 2026-12-11
+
+- Added support for *Software Inc.* Beta 2 alongside Beta 1. The Workshop
+  item works on both; releases ship `Trainer_v<version>_Beta1.zip` and
+  `Trainer_v<version>_Beta2.zip`. On Beta 2, Instant Marketing says it is not
+  available and No Missed Support Tickets is not shown. The game version check
+  now compares major.minor only, so a game patch is no longer reported as a
+  different version.
+- The trainer no longer changes multiplayer games. Its buttons, the Trainer
+  window and F1 show "Not available in multiplayer". Toggles and settings act
+  as off, so toggles that undo their changes do so when a multiplayer game
+  loads.
+- Every confirmed action now re-checks its targets the same way and reports
+  its result in Messages. AI Bankrupt All and Bankrupt now say which
+  companies are going bankrupt. Unlock and Claim Rewards compares the exact
+  rewards, not just their number.
 
 ## [5.6.1] - 2026-10-29
 
