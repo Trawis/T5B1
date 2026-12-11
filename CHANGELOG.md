@@ -9,6 +9,8 @@ later releases target Beta 1 and Beta 2.
 
 ## [Unreleased]
 
+## [5.7.0] - 2026-12-11
+
 - Added support for *Software Inc.* Beta 2 alongside Beta 1. The Workshop
   item works on both; releases ship `Trainer_v<version>_Beta1.zip` and
   `Trainer_v<version>_Beta2.zip`. On Beta 2, Instant Marketing says it is not
