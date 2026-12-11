@@ -17,8 +17,16 @@ script lacks, report that rather than improvising.
 ## Workflow
 
 1. Locate the newer pack: an extracted release archive or repo-seed checkout
-   containing `manifest.json` and `files/`, supplied by the user. Do not
-   download one without permission. Note its `pack_version`.
+   containing `manifest.json` and `files/`. With permission, obtain the
+   selected [release archive](https://github.com/Trawis/repo-seed/releases)
+   or clone its verified release tag outside the target working tree, for example:
+
+   ```bash
+   git clone --branch vX.Y.Z --depth 1 https://github.com/Trawis/repo-seed.git /path/to/repo-seed-source
+   ```
+
+   Replace the tag and path; use the extracted or checked-out `pack/` directory
+   and note its `pack_version`.
 2. Inspect the installed state before changing anything: `.repo-seed-state.json`
    (its schema version, pack version, profile, conventions, managed files, and
    tombstones), and the working tree for uncommitted changes. If there is no
@@ -33,7 +41,15 @@ script lacks, report that rather than improvising.
    option would install or remove, and ask. If it refuses an old state file,
    report its error to the user and ask; do not work around it and do not
    download a pack without permission.
-5. Run the intended command with `--dry-run` first, and read every line: managed
+5. Run the newer script with explicit paths and `--dry-run`, for example
+   (replace both paths):
+
+   ```bash
+   python /path/to/repo-seed-source/pack/files/scripts/sync-docs.py \
+     --source /path/to/repo-seed-source/pack --target /path/to/target --dry-run
+   ```
+
+   Read every line: managed
    files it would replace, files it would remove, modified files it would
    preserve, tombstones, state changes, and any scaffold effects. Resolve
    anything unexpected before continuing, and show the user the plan. A copy

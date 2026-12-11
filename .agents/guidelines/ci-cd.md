@@ -27,6 +27,9 @@ default labeling can introduce labels outside the canonical catalog. Preserve
 project-owned configuration, other ecosystems and security-update settings.
 See [issue guidance](issues.md) for the canonical labels.
 
+Successful version-update runs do not establish that security alerts or updates
+are enabled; keep necessary version exclusions narrow and documented.
+
 ## Versioning
 
 For projects with a versioned public interface, default to
@@ -54,7 +57,8 @@ rank below the corresponding normal release. Build metadata (e.g.
 identifier syntax and ordering.
 
 - Follow the project's release cadence; do not automatically bump every PR.
-  Coordinate version changes with the release being prepared.
+  Coordinate version and changelog changes against the current release baseline
+  before merging.
 - Record meaningful changes in the changelog and document migration steps
   for breaking changes when applicable. Keep the canonical version, changelog,
   release tag, artifact version and release notes consistent.
@@ -97,7 +101,8 @@ identifier syntax and ordering.
 ## Validation
 
 - Check workflow syntax when possible.
-- Run equivalent local commands when practical.
+- Run equivalent local and CI checks with the project's configured tooling
+  when practical. Distinguish existing failures from introduced failures.
 - Recheck triggers, paths, permissions, environments, and branch targets.
 - State which behavior still needs hosted verification.
 
