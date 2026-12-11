@@ -23,6 +23,9 @@ namespace Trainer_v5
 
 		internal static void InstantMarketing()
 		{
+#if SWINCBETA2
+			Notification.ShowError("NotAvailableOnGameVersion".LocDef("Not available on this game version."));
+#else
 			var plans = Settings.MyCompany.WorkItems.OfType<MarketingPlan>()
 				.Where(plan => plan.Type == MarketingPlan.TaskType.PressRelease)
 				.ToList();
@@ -39,6 +42,7 @@ namespace Trainer_v5
 			}
 
 			Notification.Popup("PressReleaseCampaignsCompleted".LocDef("Trainer: Press release campaigns have been completed!"));
+#endif
 		}
 
 		internal static void PushReward()
@@ -283,6 +287,7 @@ namespace Trainer_v5
 			message.Log();
 		}
 
+#if !SWINCBETA2
 		// Only press-release campaigns have a finish state to force.
 		private static void CompletePressRelease(MarketingPlan plan)
 		{
@@ -290,5 +295,6 @@ namespace Trainer_v5
 
 			plan.StopMarketing();
 		}
+#endif
 	}
 }

@@ -1,20 +1,24 @@
 # Software Inc. Trainer
 
-A trainer (cheat) mod for *Software Inc.* Beta 1. It adds a Trainer Settings
-window with actions and toggles, and buttons above the game's Employees,
-Products and Companies windows.
+A trainer (cheat) mod for *Software Inc.* Beta 1 and Beta 2. It adds a
+Trainer Settings window with actions and toggles, and buttons above the game's
+Employees, Products and Companies windows.
 
 > **Back up your saves.** Some actions are permanent. Trainer settings are
 > stored in the save game.
 
 ## Installation
 
-You need *Software Inc.* Beta 1 on Windows. The trainer targets Beta 1.8.42
-(`GameVersionCheck.TargetText`). Other builds are not supported.
+You need *Software Inc.* Beta 1 or Beta 2 on Windows. The trainer targets
+Beta 1.8 and Beta 2.0, including their patches (`GameVersionCheck.TargetText`).
+Other builds are not supported. Beta 1 support will be dropped once Beta 2 is the game's stable
+release. On Beta 2, Instant Marketing and No Missed Support Tickets are not
+available.
 
 - **Steam Workshop (recommended):** subscribe to the Workshop item. It
   contains the trainer's source, which the game compiles when the mod loads.
-- **DLL:** download `Trainer_v<version>.zip` from
+- **DLL:** download `Trainer_v<version>_Beta1.zip` or
+  `Trainer_v<version>_Beta2.zip` (matching your game version) from
   [GitHub Releases](https://github.com/Trawis/T5B1/releases). Copy
   `Trainer_v5.dll` and the `Trainer.Localization` folder into the game's
   `DLLMods` folder.
@@ -38,8 +42,8 @@ Every control is described in
 - Many toggles do not undo their changes when switched off. See
   [Switching toggles off](docs/project/features.md#switching-toggles-off).
 - The build uses the vendored game assemblies in
-  `lib/SoftwareInc/`. A game update can break it until they are
-  refreshed.
+  `lib/SoftwareInc/Beta1/` and `lib/SoftwareInc/Beta2/`. A game update can
+  break it until they are refreshed.
 - The Workshop build is compiled by the game's own C# 6 compiler and must
   follow the
   [Workshop source build](docs/project/architecture.md#workshop-source-build)
@@ -58,6 +62,9 @@ dotnet build SoftwareIncTrainer.sln -c Release
 dotnet format SoftwareIncTrainer.sln --verify-no-changes
 dotnet test SoftwareIncTrainer.sln -c Release
 ```
+
+The build targets Beta 2 by default. Add `-p:GameVersion=Beta1` to build and
+test against Beta 1 (`lib/SoftwareInc/Beta1/`).
 
 The tests also run the game's source injector and compiler on the trainer
 source.

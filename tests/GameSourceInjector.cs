@@ -36,11 +36,26 @@ namespace Trainer_v5.Tests
 
 		private const BindingFlags Members = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
 
+		private const BindingFlags InstanceMembers = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+
 		private static readonly Type ModControllerType = typeof(ModController);
 
 		// Serializes calls into the game's static helpers; tests run in parallel.
 		private static readonly object Gate = new object();
 
+#if SWINCBETA2
+		private const string TryBlockInjectorName = "ModController+TryBlockInjector";
+
+		private static readonly string[] ExpectedGameCalls =
+		{
+			TryBlockInjectorName + "..ctor",
+			TryBlockInjectorName + ".Run",
+			"Options.get_InjectMods",
+			"Versioning.get_AlmostExtremelySimpleVersionString",
+			"Versioning.get_ExtremelySimpleVersionString",
+			"Versioning.get_TypeVersionString",
+		};
+#else
 		private static readonly string[] ExpectedGameCalls =
 		{
 			"ModController.FindNextClassOrStruct",
@@ -52,14 +67,19 @@ namespace Trainer_v5.Tests
 			"Versioning.get_ExtremelySimpleVersionString",
 			"Versioning.get_TypeVersionString",
 		};
+#endif
 
 		public static void VerifyMirror()
 		{
 			Require("InjectTryBlocks", typeof(string), typeof(string));
+#if SWINCBETA2
+			TryBlockInjectorRun();
+#else
 			Require("StripComments", typeof(string));
 			Require("FindNextClassOrStruct", typeof(string), typeof(int).MakeByRefType());
 			Require("SkipTo", typeof(string), typeof(int).MakeByRefType(), typeof(char));
 			Require("HandleObjectParsing", typeof(string), typeof(int).MakeByRefType(), typeof(int).MakeByRefType(), typeof(StringBuilder), typeof(string));
+#endif
 
 			var called = IlReader.CalledMethods(Require("InjectTryBlocks", typeof(string), typeof(string)));
 			var gameCalls = new SortedSet<string>(called.Where(call => IsGameType(call)));
@@ -81,6 +101,38 @@ namespace Trainer_v5.Tests
 			}
 		}
 
+#if SWINCBETA2
+		// Beta 2 keeps comments and moved the parsing into ModController.TryBlockInjector, which needs no Unity state.
+		private static InjectedSource InjectLocked(string name, string source)
+		{
+			var prefix = VersionDefines();
+			var prefixed = prefix + source;
+			var run = TryBlockInjectorRun();
+			try
+			{
+				var injector = run.DeclaringType.GetConstructor(InstanceMembers, null, new[] { typeof(string), typeof(string) }, null)
+					.Invoke(new object[] { prefixed, ModName });
+				var injected = (string)run.Invoke(injector, null);
+				return new InjectedSource(name, source, prefixed, injected, CountLines(prefix));
+			}
+			catch (TargetInvocationException ex)
+			{
+				throw new InvalidOperationException("The game's source injector threw while reading " + name + ": " + ex.InnerException, ex.InnerException);
+			}
+		}
+
+		private static MethodInfo TryBlockInjectorRun()
+		{
+			var type = ModControllerType.Assembly.GetType(TryBlockInjectorName, false);
+			var constructor = type == null ? null : type.GetConstructor(InstanceMembers, null, new[] { typeof(string), typeof(string) }, null);
+			var run = type == null ? null : type.GetMethod("Run", InstanceMembers, null, Type.EmptyTypes, null);
+			if (constructor == null || run == null)
+			{
+				throw new InvalidOperationException(TryBlockInjectorName + "(string, string).Run() is missing from the vendored game assembly, so the source injector can no longer be exercised.");
+			}
+			return run;
+		}
+#else
 		private static InjectedSource InjectLocked(string name, string source)
 		{
 			var prefix = VersionDefines();
@@ -131,6 +183,7 @@ namespace Trainer_v5.Tests
 
 			return new InjectedSource(name, source, stripped, builder.ToString(), CountLines(prefix));
 		}
+#endif
 
 		private static string VersionDefines()
 		{
@@ -158,7 +211,8 @@ namespace Trainer_v5.Tests
 
 		private static bool IsGameType(string call)
 		{
-			var type = call.Substring(0, call.LastIndexOf('.'));
+			var method = call.EndsWith("..ctor", StringComparison.Ordinal) ? ".ctor" : call.Substring(call.LastIndexOf('.') + 1);
+			var type = call.Substring(0, call.Length - method.Length - 1);
 			return ModControllerType.Assembly.GetType(type, false) != null;
 		}
 

@@ -46,7 +46,7 @@ namespace Trainer_v5
 
 				foreach (SoftwareType t in softwareTypes)
 				{
-					actor.employee.LeadSpecializationFix[t.ToString()] = 1f;
+					GameCompat.LeadSpecializations(actor.employee)[t.ToString()] = 1f;
 				}
 
 				foreach (Employee.EmployeeRole employeeRole in employeeRoles)

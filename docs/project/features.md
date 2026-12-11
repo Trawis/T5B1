@@ -44,7 +44,7 @@ settings act as off; toggles that undo their changes do so.
 | Max Followers | Product | Fills your unpaused in-development product's followers to the game's cap |
 | Max Followers (Old) | Product | Adds a billion followers per click, with no cap |
 | Max Market Recognition | – | Maxes market recognition for all software types |
-| Instant Marketing | – | Completes your active press releases |
+| Instant Marketing | – | Completes your active press releases. Beta 1 only; on Beta 2 it says it is not available |
 | Sell products stock | – | Sells the stock of products with no active users at half price |
 | Fix Bugs | Product | Fixes all bugs of your product in beta |
 | Instant Research | – | Completes your active research. Skips outdated research: a later year is on the market or already yours |
@@ -83,7 +83,7 @@ settings act as off; toggles that undo their changes do so.
 | Increase Courier Capacity | Couriers carry more boxes |
 | More Hosting Deals | Adds hosting deals and rewards; the reward is paid at noon |
 | Auto Accept Hosting Deals | Accepts valid deals waiting in the deal list; skips rejected or filtered offers |
-| No Missed Support Tickets | Support tickets never expire |
+| No Missed Support Tickets | Support tickets never expire. Beta 1 only; not shown on Beta 2 |
 | Free Marketing | Refunds daily budget-based marketing spend |
 | Reduce Internet Cost | Halves ISP cost |
 | No Server Cost | Servers are free |

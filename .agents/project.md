@@ -2,13 +2,13 @@
 
 ## Project
 
-T5B1 is a C# .NET game trainer mod for Software Inc. (Beta 1).
+T5B1 is a C# .NET game trainer mod for Software Inc. (Beta 1 and Beta 2).
 
 - Solution: `SoftwareIncTrainer.sln`
 - Source project: `src/SoftwareIncTrainer.csproj` (assembly `Trainer_v5`)
 - Source code: `src/Trainer.Source/`
 - Tests: `tests/SoftwareIncTrainer.Tests.csproj` (assembly `Trainer_v5.Tests`)
-- Libraries: `lib/SoftwareInc/` (vendored game assemblies and `mcs.dll`; never edit them)
+- Libraries: `lib/SoftwareInc/Beta1/` and `lib/SoftwareInc/Beta2/` (vendored game assemblies, selected by `GameVersion`) and `lib/SoftwareInc/mcs.dll`; never edit them
 - Localization: `assets/Localization/` (shipped as `Trainer.Localization/`)
 
 Preserve the existing architecture, public APIs, project boundaries, naming, tabs in C# files, and user-facing text style.

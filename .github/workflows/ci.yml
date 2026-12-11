@@ -14,8 +14,14 @@ permissions:
 
 jobs:
   build:
-    name: Build (Release)
+    name: Build (Release, ${{ matrix.game-version }})
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        game-version: [Beta1, Beta2]
+    env:
+      GameVersion: ${{ matrix.game-version }}
 
     steps:
       - name: Checkout

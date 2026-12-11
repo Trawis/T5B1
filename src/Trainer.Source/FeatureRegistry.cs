@@ -25,7 +25,9 @@ namespace Trainer_v5
 			Add(entries, FeatureTrigger.Hour, "NoServerCost", SettingKeys.NoServerCost, CompanyFeatures.ApplyNoServerCost);
 			Add(entries, FeatureTrigger.Hour, "NoWaterElectricity", SettingKeys.NoWaterElectricity, CompanyFeatures.ApplyNoWaterElectricityBills);
 			Add(entries, FeatureTrigger.Hour, "NoMaintenance", SettingKeys.NoMaintenance, EnvironmentFeatures.ApplyNoMaintenance);
+#if !SWINCBETA2
 			Add(entries, FeatureTrigger.Hour, "NoMissedSupportTickets", SettingKeys.NoMissedSupportTickets, WorkItemFeatures.ApplyNoMissedSupportTickets);
+#endif
 			Add(entries, FeatureTrigger.Hour, "FreePrint", SettingKeys.FreePrint, ProductFeatures.ApplyFreePrint);
 			Add(entries, FeatureTrigger.Hour, "IncreasePrintSpeed", SettingKeys.IncreasePrintSpeed, ProductFeatures.ApplyIncreasePrintSpeed);
 			Add(entries, FeatureTrigger.Hour, "AutoMaxFollowers", SettingKeys.AutoMaxFollowers, WorkItemFeatures.ApplyAutoMaxFollowers);

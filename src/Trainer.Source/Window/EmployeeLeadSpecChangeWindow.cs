@@ -25,7 +25,7 @@ namespace Trainer_v5.Window
 			foreach (var pair in _specToggles)
 			{
 				float value;
-				pair.Value.isOn = employee != null && employee.LeadSpecializationFix.TryGetValue(pair.Key, out value) && value > 0f;
+				pair.Value.isOn = employee != null && GameCompat.LeadSpecializations(employee).TryGetValue(pair.Key, out value) && value > 0f;
 			}
 		}
 
@@ -131,7 +131,7 @@ namespace Trainer_v5.Window
 
 					foreach (var type in selectTypes)
 					{
-						employee.LeadSpecializationFix[type.ToString()] = val;
+						GameCompat.LeadSpecializations(employee)[type.ToString()] = val;
 					}
 				},
 				min: 0, max: 1
