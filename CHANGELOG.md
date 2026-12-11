@@ -9,6 +9,11 @@ later releases target Beta 1 and Beta 2.
 
 ## [Unreleased]
 
+## [5.7.1] - 2026-12-11
+
+- Completed the 5.7.0 changelog entry, which was missing most changes since
+  5.6.1.
+
 ## [5.7.0] - 2026-12-11
 
 - Added support for *Software Inc.* Beta 2 alongside Beta 1. The Workshop item
