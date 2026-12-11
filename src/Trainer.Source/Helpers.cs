@@ -11,7 +11,7 @@ namespace Trainer_v5
 		private static readonly FeatureGuard _featureGuard;
 
 		public static bool IsGameLoaded => GameSettings.Instance != null && HUD.Instance != null;
-		public static string Version => "5.7.0";
+		public static string Version => "5.7.1";
 		public static string TrainerVersion => $"Trainer v{Version}";
 		public static string DiscordUrl => "https://discord.com/invite/J584aG";
 
