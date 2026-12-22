@@ -6,7 +6,7 @@ namespace Trainer_v5.Experimental
 	{
 		public static ToggleKey[] Keys()
 		{
-			return new[] { SettingKeys.NoForgetfulSkillLoss, SettingKeys.AutoInstantPatent, SettingKeys.AutoInstantResearch, SettingKeys.AutoMaxFollowers };
+			return new ToggleKey[0];
 		}
 
 		public static void TurnOffAll(Dictionary<string, bool> settings)

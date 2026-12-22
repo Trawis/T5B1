@@ -80,8 +80,8 @@ identifier syntax and ordering.
 - Prefer publishing the artifact that passed validation rather than rebuilding
   it with different inputs. Application-specific acceptance, installation,
   upgrade and deployment checks remain the consuming project's responsibility.
-- Use existing suitable utilities, such as the optional archive verifier in
-  [project-tools](https://github.com/Trawis/project-tools), where available.
+- Use existing suitable utilities, such as an optional archive verifier, where
+  available.
   Do not introduce a mandatory shared pipeline or runtime dependency.
 
 ## Runners and Permissions

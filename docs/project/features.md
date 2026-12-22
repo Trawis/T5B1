@@ -40,6 +40,7 @@ settings act as off; toggles that undo their changes do so.
 | Max skill of employees | – | Maxes skills, specializations and lead specializations |
 | Reset age of employees | – | Resets every employee to the youngest age |
 | Make All Employees Happy Now ⚠ | – | Removes negative, lawsuit and quit thoughts, clears complaints, maxes job satisfaction and adds Love Work. Removed thoughts are not restored |
+| Hire Employees ⚠ | Role, count | Hires 1–10 medium-wage candidates of one role through the game's hiring steps and pays their upfront demands. Skips candidates your reputation or money cannot cover |
 | Set Product Price / Stock / Active Users | Product, amount | Sets the value of the named product (any company) |
 | Max Followers | Product | Fills your unpaused in-development product's followers to the game's cap |
 | Max Followers (Old) | Product | Adds a billion followers per click, with no cap |
@@ -71,12 +72,15 @@ settings act as off; toggles that undo their changes do so.
 | Increase Walk Speed | Employees walk faster |
 | Increase Bookshelf Skill | Bookshelves give more skill |
 | More Inspiration | Inspiration has no cooldown |
+| No Forgetful Skill Loss | Monthly, pushes the loss timer of Forgetful employees 12 months ahead. Pushed timers are saved; lost stars are not restored |
 | Auto Research Start | Starts research for available tech levels |
 | Auto Design End | Promotes finished design documents |
 | Auto Contract Progression | Promotes contract work after design and development; QA and release stay manual |
 | Auto Research End | Finishes research and files patents |
 | Auto Patent End | Files finished patent work like Instant Patent; skipped work is retried every minute. Finished work whose tech can no longer be patented is ended with the game's notice, at no cost |
 | Auto Porting | Advances your active porting work |
+| Auto Instant Patent | Instant Patent every minute, without a message |
+| Auto Instant Research | Instant Research every minute, without a message |
 | Disable Force Pause / Disable Force Freeze | The game does not force-pause / force-freeze |
 | Digital Distribution Monopol | Shuts down rival distribution platforms |
 | Free Print / Increase Print Speed | Printing is free / faster |
@@ -84,6 +88,7 @@ settings act as off; toggles that undo their changes do so.
 | More Hosting Deals | Adds hosting deals and rewards; the reward is paid at noon |
 | Auto Accept Hosting Deals | Accepts valid deals waiting in the deal list; skips rejected or filtered offers |
 | No Missed Support Tickets | Support tickets never expire. Beta 1 only; not shown on Beta 2 |
+| Auto Max Followers | Max Followers every hour for your unpaused beta products |
 | Free Marketing | Refunds daily budget-based marketing spend |
 | Reduce Internet Cost | Halves ISP cost |
 | No Server Cost | Servers are free |
@@ -118,11 +123,12 @@ and Unlimited Subsidiaries. The others stop but leave their changes:
 | Free Employees | Salaries and demands stay at 0 (saved) |
 | Lock Age of Employees | Shifted birth dates (saved) |
 | No Vacation | Postponed vacations; called-back employees stay |
+| No Forgetful Skill Loss | Postponed loss timers (saved) |
 | Full Satisfaction | Cleared negative thoughts |
 | No Missed Support Tickets | Reset ticket ages |
 | No Maintenance | Repairs (saved); raised chair comfort until reload |
 | Increase Bookshelf Skill, Free Water & Electricity, Noise Reduction, Disable Furniture Stealing, Disable Fires | Furniture values until the save is reloaded |
-| Auto toggles, Auto Accept Hosting Deals, More Hosting Deals | Promoted, started, finished, patented or accepted work, and added deals |
+| Auto toggles, Auto Accept Hosting Deals, More Hosting Deals | Promoted, started, finished, patented or accepted work, and added deals and followers |
 | Digital Distribution Monopol | Closed rival platforms |
 | Disable Burglars, Disable Fire Inspection | Removed burglars and inspectors; inspection stays passed until the game changes it |
 | Refund toggles | Money already refunded |
@@ -171,8 +177,7 @@ subsidiary and not already going bankrupt.
 The game's Options screen has two trainer switches. Both are off by default
 and stored in `DLLMods/<mod>Setting.txt`, not in saves.
 
-- **Enable Experimental Features** shows the controls below. Turning it off
-  switches the experimental toggles off.
+- **Enable Experimental Features** shows the controls below.
 - **Debug Logging** writes extra `Trainer [debug]:` lines to the dev console.
 
 Retired settings (Reduce Box Price, Auto Max Market Share, More Creativity,
@@ -181,16 +186,10 @@ older saves are ignored.
 
 ## Experimental
 
-Not tested in the game. Shown in an Experimental section of the Actions and
-Toggles tabs.
+Not tested in the game. Shown in an Experimental section of the Actions tab.
 
 | Control | Type | Effect |
 |---|---|---|
-| No Forgetful Skill Loss | Toggle | Monthly, pushes the loss timer of Forgetful employees 12 months ahead. Pushed timers are saved; lost stars are not restored |
-| Auto Instant Patent | Toggle | Instant Patent every minute, without a message |
-| Auto Instant Research | Toggle | Instant Research every minute, without a message |
-| Auto Max Followers | Toggle | Max Followers every hour for your unpaused beta products |
 | Amazing Compatibility ⚠ | Action | Raises every personality pair below 2 to 2. **Permanent in this save and its autosaves. No undo. Back up first.** |
-| Hire Employees ⚠ | Action | Hires 1–10 medium-wage candidates of one role through the game's hiring steps and pays their upfront demands. Skips candidates your reputation or money cannot cover |
 | Fire Quietly ⚠ | Action | Fires the one employee selected in the Employees window like the game does (severance, hiring reputation, stats), but teammates get no "teammate fired" mood. Not for founders. Refused when the employee could sue for negligence; use the game's Fire button then. **Permanent** |
 | Skip 1 Hour, Skip 1 Day ⚠, Skip To Hour ⚠ | Action | Advances the clock hour by hour through the game's updates, so salaries, bills, deadlines and autosaves happen. Staff in the office do no work during skipped hours. Refused while the game holds time |
