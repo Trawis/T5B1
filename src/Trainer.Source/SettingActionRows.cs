@@ -44,6 +44,7 @@ namespace Trainer_v5
 			rows.Add(new SettingActionRow(SettingsTab.Actions, TrainerDomain.Employee, "MaxSkill", "Max skill of employees", EmployeeFeatures.EmployeesToMax));
 			rows.Add(new SettingActionRow(SettingsTab.Actions, TrainerDomain.Employee, "ResetAge", "Reset age of employees", EmployeeFeatures.ResetAgeOfEmployees));
 			rows.Add(new SettingActionRow(SettingsTab.Actions, TrainerDomain.Employee, "MakeAllEmployeesHappy", "Make All Employees Happy Now", EmployeeFeatures.MakeAllEmployeesHappy));
+			rows.Add(new SettingActionRow(SettingsTab.Actions, TrainerDomain.Employee, "HireEmployees", "Hire Employees", InstantHire.Run));
 			rows.Add(new SettingActionRow(SettingsTab.Actions, TrainerDomain.Product, "SetProductPrice", "Set Product Price", ProductFeatures.SetProductPrice));
 			rows.Add(new SettingActionRow(SettingsTab.Actions, TrainerDomain.Product, "SetProductStock", "Set Product Stock", ProductFeatures.SetProductStock));
 			rows.Add(new SettingActionRow(SettingsTab.Actions, TrainerDomain.Product, "SetActiveUsers", "Set Active Users", ProductFeatures.AddActiveUsers));
@@ -69,7 +70,6 @@ namespace Trainer_v5
 		{
 			var rows = new List<SettingActionRow>();
 			rows.Add(new SettingActionRow(SettingsTab.Actions, TrainerDomain.Employee, "AmazingCompatibility", "Amazing Compatibility", AmazingCompatibility.Run));
-			rows.Add(new SettingActionRow(SettingsTab.Actions, TrainerDomain.Employee, "HireEmployees", "Hire Employees", InstantHire.Run));
 			rows.Add(new SettingActionRow(SettingsTab.Actions, TrainerDomain.Employee, "QuietFire", "Fire Quietly", QuietFire.Run));
 			rows.Add(new SettingActionRow(SettingsTab.Actions, TrainerDomain.Company, "SkipOneHour", "Skip 1 Hour", SkipTime.SkipHour));
 			rows.Add(new SettingActionRow(SettingsTab.Actions, TrainerDomain.Company, "SkipOneDay", "Skip 1 Day", SkipTime.SkipDay));

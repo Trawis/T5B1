@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Trainer_v5.Experimental
+namespace Trainer_v5
 {
 	// The same steps as the game's own hire (HireWindow.DoActualHiring): Employ pays the upfront demands, then the actor is spawned.
 	internal static class InstantHire
@@ -124,10 +124,7 @@ namespace Trainer_v5.Experimental
 
 		private static bool CanHire()
 		{
-			if (!ExperimentalOptions.Enabled || !Helpers.RequireGameReady(ActionName))
-				return false;
-
-			return true;
+			return Helpers.RequireGameReady(ActionName);
 		}
 
 		private static string Title()

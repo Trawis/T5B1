@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using Trainer_v5.Experimental;
 
 namespace Trainer_v5
 {
@@ -280,11 +279,6 @@ namespace Trainer_v5
 
 		internal static void ApplyAutoMaxFollowers()
 		{
-			if (!ExperimentalOptions.Enabled)
-			{
-				return;
-			}
-
 			var betaWorks = Settings.MyCompany.WorkItems
 								.OfType<SoftwareAlpha>()
 								.Where(item => item.InBeta && !item.Paused && item.contract == null && item.GetWorkOwner() == Settings.MyCompany)
@@ -337,11 +331,6 @@ namespace Trainer_v5
 
 		internal static void ApplyAutoInstantResearch()
 		{
-			if (!ExperimentalOptions.Enabled)
-			{
-				return;
-			}
-
 			foreach (ResearchWork researchWork in UnfinishedResearchWorks())
 			{
 				TryFinishResearchNow(researchWork);
@@ -391,11 +380,6 @@ namespace Trainer_v5
 
 		internal static void ApplyAutoInstantPatent()
 		{
-			if (!ExperimentalOptions.Enabled)
-			{
-				return;
-			}
-
 			foreach (LegalWork legalWork in PendingPatentWorks())
 			{
 				TryPatentNow(legalWork);

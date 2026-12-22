@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using OrbCreationExtensions;
-using Trainer_v5.Experimental;
 
 namespace Trainer_v5
 {
@@ -200,7 +199,7 @@ namespace Trainer_v5
 		// passed (AI.Despawn); keeping the timer ahead of the clock skips the loss, the popup and the re-arm. Unarmed (0) stays.
 		internal static void ApplyNoForgetfulSkillLoss()
 		{
-			if (!ExperimentalOptions.Enabled || TimeOfDay.Instance == null)
+			if (TimeOfDay.Instance == null)
 				return;
 
 			SDateTime now = SDateTime.Now();
