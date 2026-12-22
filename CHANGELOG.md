@@ -9,6 +9,8 @@ later releases target Beta 1 and Beta 2.
 
 ## [Unreleased]
 
+## [5.8.0] - 2026-12-22
+
 - No Forgetful Skill Loss, Auto Instant Patent, Auto Instant Research, Auto Max
   Followers and Hire Employees are now regular features. They no longer need
   Enable Experimental Features, and turning that option off no longer switches
