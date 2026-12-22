@@ -130,7 +130,8 @@ Settings are stored in the save game by `Main.Serialize` and `Deserialize`.
 stored by the game in `DLLMods/<mod>Setting.txt` (`DLLMod.Settings`), not in
 saves. `Main.Initialize` reads them when the mod loads. Only a stored `True`
 turns an option on. Experimental toggles are listed in `ExperimentalToggles`
-and switch off when the option is off, including on game load.
+(currently none) and switch off when the option is off, including on game
+load.
 
 **Logging.** `Logger.LogDebug` writes only to the dev console, and every call
 is inside `if (LoggingOptions.DebugEnabled)`. Traces must not use
@@ -227,9 +228,9 @@ Assignments, the skips) show their own result. `ConfirmationTests` tests
 - AI Bankrupt All, Bankrupt and a negative Adjust AI Funds
 - Clear all loans, Unlock and Claim Rewards, Max Reputation
 - Founder, Make All Employees Happy Now and Make Happy
-- Optimize Team Assignments
-- Experimental: Amazing Compatibility, Skip 1 Day, Skip To Hour, Hire
-  Employees and Fire Quietly
+- Optimize Team Assignments and Hire Employees
+- Experimental: Amazing Compatibility, Skip 1 Day, Skip To Hour and Fire
+  Quietly
 
 **Multiplayer.** In a multiplayer game the trainer changes nothing.
 `MultiplayerRule` enforces this in two places:

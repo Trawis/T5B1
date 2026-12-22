@@ -75,16 +75,16 @@ namespace Trainer_v5
 			rows.Add(new SettingToggleRow(TrainerDomain.Company, "UnlimitedSubsidiaries", "Unlimited Subsidiaries", SettingKeys.UnlimitedSubsidiaries));
 			rows.Add(new SettingToggleRow(TrainerDomain.Environment, "ForceLights", "Force Lights", SettingKeys.ForceLights));
 			rows.Add(new SettingToggleRow(TrainerDomain.Environment, "ShowRoomCeilings", "Show Room Ceilings", SettingKeys.ShowRoomCeilings));
+			rows.Add(new SettingToggleRow(TrainerDomain.Employee, "NoForgetfulSkillLoss", "No Forgetful Skill Loss", SettingKeys.NoForgetfulSkillLoss));
+			rows.Add(new SettingToggleRow(TrainerDomain.Work, "AutoInstantPatent", "Auto Instant Patent", SettingKeys.AutoInstantPatent));
+			rows.Add(new SettingToggleRow(TrainerDomain.Work, "AutoInstantResearch", "Auto Instant Research", SettingKeys.AutoInstantResearch));
+			rows.Add(new SettingToggleRow(TrainerDomain.Product, "AutoMaxFollowers", "Auto Max Followers", SettingKeys.AutoMaxFollowers));
 			return rows;
 		}
 
 		public static List<SettingToggleRow> CreateExperimental()
 		{
 			var rows = new List<SettingToggleRow>();
-			rows.Add(new SettingToggleRow(TrainerDomain.Employee, "NoForgetfulSkillLoss", "No Forgetful Skill Loss", SettingKeys.NoForgetfulSkillLoss));
-			rows.Add(new SettingToggleRow(TrainerDomain.Work, "AutoInstantPatent", "Auto Instant Patent", SettingKeys.AutoInstantPatent));
-			rows.Add(new SettingToggleRow(TrainerDomain.Work, "AutoInstantResearch", "Auto Instant Research", SettingKeys.AutoInstantResearch));
-			rows.Add(new SettingToggleRow(TrainerDomain.Product, "AutoMaxFollowers", "Auto Max Followers", SettingKeys.AutoMaxFollowers));
 			return rows;
 		}
 	}
