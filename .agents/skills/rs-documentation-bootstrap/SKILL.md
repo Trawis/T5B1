@@ -27,6 +27,9 @@ inventing product intent.
 5. Populate live documents with current project truth. Cite concrete repository
    evidence for meaningful inferences where useful and do not promote inferred
    intent to an authoritative requirement without confirmation.
+   If useful and missing, create project-owned `.agents/project.md` from
+   verified project facts and constraints only; preserve existing content
+   and avoid duplicating generic guidance.
 6. For applications, document accepted functional behavior only when supported
    by evidence or requirements. For games, do not infer intended player
    experience, balance goals, or future design from code alone.
