@@ -19,19 +19,11 @@ indentation, and minimum supported Bash version.
   `<<<`, process substitution, `${var//x/y}`, `mapfile`, and `PIPESTATUS`.
 - Check features against the oldest Bash the project supports; macOS ships
   Bash 3.2.
-- Move logic to a structured language when a script grows complex control flow
-  or data handling.
 
 ## Naming and Structure
 
-- Use lowercase `snake_case` for functions and local variables, and uppercase
-  for exported variables and constants.
 - In Bash, declare function variables with `local`. POSIX `sh` has no `local`,
   so use distinct names or a subshell.
-- In scripts with several functions, define them first and call
-  `main "$@"` last.
-- Document function arguments, outputs, or return status only when the caller
-  needs information not evident from the code.
 
 ## Quoting and Arguments
 
@@ -82,11 +74,9 @@ matters.
 
 ## Validation
 
-Run the declared interpreter's syntax check, such as `sh -n` or `bash -n`, and
-ShellCheck when it is configured or readily available. Run shfmt or Bats only
-when the project uses them. Exercise the failure cases in `scripts.md`, and
-test a portable script under a strict POSIX shell such as dash when one is
-available.
+Run the declared interpreter's syntax check (`sh -n` or `bash -n`) and
+configured ShellCheck, shfmt, or Bats checks. Exercise the failure cases in
+`scripts.md`; test portable scripts under dash when available.
 
 ## References
 
