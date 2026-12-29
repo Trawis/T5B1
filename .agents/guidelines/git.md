@@ -3,136 +3,89 @@
 **Document role**: Managed coding-agent guidance
 **Sync destination**: `.agents/guidelines/git.md`
 
-Follow repository-specific instructions and hosted settings first. This guidance
-applies to agents, automation tools, and contributors using this pack.
+Repository instructions, contribution rules, and hosted settings take
+precedence. Use this guidance only when the task actually involves Git or pull
+requests.
 
 ## Branch Model Preflight
 
-Before creating or switching branches, committing or pushing where branch
-choice matters, or opening or targeting a pull request, resolve the
-repository's branch model and branch-name convention. Editing files alone does
-not require branch-model or hosted-state investigation.
+Before branch creation/switching, commit/push, or PR targeting, identify the
+repository's branch model and naming rules from local instructions,
+`CONTRIBUTING.md`, current branches, and hosted state only as needed. Editing
+files alone does not require this investigation.
 
-Start with local information, and use only what you need:
+Do not infer GitHub Flow merely from a `main`/`master` default branch. If
+inspection cannot resolve the model, use the hosted default branch and the
+fallback naming below, and report that fallback.
 
-- repository instructions, including applicable `AGENTS.md` files and
-  `.agents/project.md`;
-- the current branch and working tree when relevant;
-- documented contribution rules such as `CONTRIBUTING.md`;
-- existing local branch structure.
+| Model | Feature base / normal PR target |
+|---|---|
+| GitHub Flow | `main` or `master` |
+| GitFlow | `develop` or `dev` |
+| Unknown | hosted default branch |
 
-Consult remote or hosted information only when needed to resolve ambiguity.
-Fetching or pruning remotes, inspecting protected branches, and reviewing
-recent pull requests are not required when the model and target are clear.
+Do not create a missing long-lived branch implicitly.
 
-If the base branch, PR target, current branch family, or branch-name convention
-is unclear, resolve it before branch or PR work; if inspection cannot resolve
-the model, use the unknown-model fallback below and report it. A wrong branch
-family or wrong PR target is blocking. Do not create missing long-lived branches implicitly. Do not infer
-GitHub Flow only because the hosted default branch is `main` or `master` when
-the repository clearly uses `develop` or `dev`.
+## Branches and Pull Requests
 
-## Branch Models
-
-- GitHub Flow: feature work starts from `main` or `master`. Normal PRs target
-  `main` or `master`.
-- GitFlow: feature work starts from `develop` or `dev`. Normal PRs target
-  `develop` or `dev`. `main` is production. Release and hotfix branches follow
-  repository-specific release rules; normal feature PRs must not target `main`.
-- Unknown model: after inspection, branch from the hosted default branch with
-  the default feature naming below and report the fallback.
-
-## Branches, Commits, and Pull Requests
-
-- Use the discovered branching model and naming conventions. Unless the
-  repository specifies otherwise, use `feature/` for normal work, including
-  fixes, docs and refactoring. Search existing issues before starting work.
-  When an associated issue exists, use
-  `feature/<issue-number>-<short-kebab-description>` (e.g.
-  `feature/215-sync-improvements`); otherwise use
-  `feature/<short-kebab-description>` (e.g. `feature/update-readme`). An issue
-  is not mandatory. For multiple issues, use the primary issue number.
-- Base dependent PRs on their prerequisites only when repository policy permits;
-  merge prerequisites first, coordinate branch cleanup, then retarget/update and
-  verify the remaining diff, especially after squash merges.
-- Keep commits focused: one logical change each.
-- Default to plain imperative PR titles (e.g. `Improve sync reliability`),
-  preferably at most 72 characters, without issue numbers, Conventional
-  Commit prefixes, emojis or trailing punctuation. Use the repository template
-  and put issue references in the body: `Closes #123` only if fully resolved,
-  otherwise a non-closing reference. Reference other relevant issues there too.
-- Automated branches and PRs are exempt from these naming and title defaults;
-  preserve their configured identities.
-- Commit, push, open a PR, merge, or delete a branch only when the task asks
-  for it.
-- Never force-push a long-lived branch, bypass protection, auto-merge, or approve your own PR.
-- Do not add AI attribution (assistant or model names, co-author trailers,
-  "generated with" lines) to commit messages, PR descriptions, or release text.
-  If the repository
-  or the agent host requires an attribution trailer, use exactly that and
-  nothing more.
+- Follow established naming. Without one, use
+  `feature/<issue-number>-<short-kebab-description>` when an issue exists,
+  otherwise `feature/<short-kebab-description>`.
+- An issue is not mandatory. Search existing work before creating duplicate
+  issue/branch/PR work.
+- Stack a branch on a prerequisite only when the project permits it. Merge the
+  prerequisite first, then update/retarget the dependent branch and verify its
+  remaining diff.
+- Keep commits focused.
+- Default PR titles to plain imperative text without issue-number prefixes,
+  Conventional Commit prefixes, emojis, or trailing punctuation. Put
+  `Closes #123` in the body only when the PR fully resolves it.
+- Commit, push, open/update a PR, merge, or delete a branch only when the task
+  authorizes that action.
+- Never force-push a long-lived/shared protected branch, bypass protection,
+  auto-merge without authorization, or approve your own PR.
+- Do not add assistant/model attribution to repository history unless the host
+  explicitly requires a specific trailer.
 
 ## Merging
 
-Merge only when the task asks for it. Pick the method by branch type:
+Use the repository's documented method when it differs. Repo Seed defaults:
 
 | Merge | Method |
 |---|---|
-| `feature/*` into `develop` (GitFlow) or `main` (GitHub Flow) | Squash |
-| `release/*` or `hotfix/*` into `main` | Merge commit |
-| `main` back into `develop` after a release or hotfix | Merge commit |
-| `hotfix/*` into an open `release/*` branch (GitFlow) | Merge commit |
+| feature into GitHub Flow main or GitFlow develop | Squash |
+| GitFlow release/hotfix into main | Merge commit |
+| main back into develop after release/hotfix | Merge commit |
+| hotfix into an open release branch | Merge commit |
 
-- Never squash or rebase across the `develop` and `main` boundary. A merge
-  commit keeps shared ancestry, so both branches stay in sync.
-- Squash messages use the PR title and a short body. Follow the commit rules
-  above; a host-generated PR-number suffix is acceptable.
-- When asked to merge, also delete the merged feature, release, and hotfix
-  branch unless the task says to keep it. Never delete `develop`,
-  `dev`, `main`, or `master`.
-- Resolve conflicts by merging the base branch into your branch. Do not rebase
-  or force-push a shared branch.
-- If the repository documents a different merge method, follow it.
+Do not squash/rebase across the GitFlow `develop`/`main` boundary. Resolve a
+shared branch's conflicts by merging its base rather than rewriting history.
+
+When an authorized merge completes, delete its feature/release/hotfix branch
+unless project policy or the task says to keep it. Never delete long-lived
+`main`, `master`, `develop`, or `dev` branches.
 
 ## Commit Messages
 
-- Write an imperative subject of at most 72 characters, with no trailing period.
-- Add a blank line and a short body when the reason is not obvious.
-- Reference issues in the body or PR, such as `Closes #123`.
-- Follow the repository's existing prefix style. Do not add one it does not use.
+Use the repository's existing convention. Without one, use an imperative
+subject (preferably <=72 characters) with no trailing period; add a short body
+when the reason is not obvious.
 
 ## Releases
 
-Follow the project's release policy and [versioning guidance](ci-cd.md#versioning).
-Create release branches, bump versions, tag or publish only with explicit
-authorization or through an established authorized release workflow. Normal
-implementation work alone does not authorize a release.
+Release, tag, or publish only with explicit authorization or through an
+established authorized workflow. Keep tags immutable.
 
-Use the discovered production and development branch names. Default to
-`v<version>` for release tags (e.g. `v2.5.0`); the `v` is not part of the
-SemVer value. Follow established project or ecosystem tag conventions instead
-when they differ.
+- GitHub Flow: release from a reviewed `main`/`master` commit using the
+  project's established trigger. Do not invent a release branch.
+- GitFlow release: branch `release/<version>` from `develop`, allow only
+  stabilization/version/changelog work, merge to `main`, tag, then merge
+  `main` back to `develop`.
+- GitFlow hotfix: branch from `main`, merge/tag there, then merge `main` back
+  to `develop` or the open release branch as project policy requires.
 
-- GitFlow release: branch `release/<version>` (e.g. `release/2.5.0`) from
-  `develop`. Keep release branches version-based, not issue-based. Allow only
-  stabilization fixes, the version bump, and the changelog. Open a PR to
-  `main` and merge with a merge commit. Tag the merge commit, merge `main`
-  back into `develop` with a merge commit, then delete the release branch.
-- GitFlow hotfix: branch from `main` using
-  `hotfix/<issue-number>-<short-kebab-description>` when an associated issue
-  exists (e.g. `hotfix/228-fix-startup`), otherwise
-  `hotfix/<short-kebab-description>`. Open a PR to `main` and merge with a
-  merge commit. Tag the appropriate compatible patch release; do not treat a
-  breaking change as a patch. Merge `main` back into `develop`, or into the
-  open `release/*` branch if one exists.
-- GitHub Flow: release from a reviewed `main` commit using the established
-  release trigger (e.g. tag `v2.5.0` after validation). Add a release branch
-  only if the repository already uses them.
+Follow [CI/CD versioning and release guidance](ci-cd.md#versioning) for version
+selection, artifact validation, provenance, permissions, and deployment.
 
-Keep release tags immutable. Follow `ci-cd.md` for artifact validation, build
-provenance and release permissions.
-
-Before opening a PR, confirm the source and target branches still match the
-discovered model. A wrong branch family or wrong PR target is blocking.
-
-If hosted tooling is unavailable, report the intended source branch, target, title, and validation without claiming a PR exists.
+Before opening a PR, recheck source/target branches. If hosted tooling is
+unavailable, report the intended operation rather than claiming it occurred.

@@ -31,12 +31,9 @@ areas.
 3. Judge whether the issue is implementation-ready. If acceptance conditions are
    missing, untestable, or depend on an unmade product or design decision, report
    what is missing rather than inventing it.
-4. Choose the specialized workflow that fits and follow it instead of restating
-   it here: a defect or regression uses `rs-bug-fix`; internal restructuring uses
-   `rs-refactor`; a dependency or toolchain change uses `rs-dependency-upgrade`;
-   substantial unresolved design work uses `rs-technical-design`, or is reported as
-   not yet implementation-ready. If a named skill is unavailable, apply its
-   intent with the repository's own guidance.
+4. Use the applicable project guidance and normal engineering workflow.
+   For substantial unresolved design work, use `rs-technical-design` when
+   available or report that the issue is not implementation-ready.
 5. Make the smallest coherent change that satisfies the issue. Do not add
    unrelated cleanup, dependency churn, renaming, reformatting, or architecture
    changes. If the issue prescribes an approach the repository has since

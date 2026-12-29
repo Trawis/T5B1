@@ -6,109 +6,67 @@
 ## Authority
 
 - `README.md` and `CHANGELOG.md` are project-owned entry points.
-- `docs/project/` contains authoritative live documentation.
+- `docs/project/` contains authoritative live project documentation.
 - `docs/templates/` contains managed reference templates, not requirements.
-- Never edit target templates or copy placeholders and unverified claims into live documents.
-- An untouched scaffold is not a requirement. Treat `Draft`, inferred, and
-  placeholder content as non-authoritative until the project confirms it.
-- An accepted FSD or GDD controls intended behavior.
-- Architecture describes the verified current technical system.
-- An accepted technical design controls only its scoped change.
-- Keep docs focused on current state. Do not narrate history, rationale,
-  consolidation, replacement, or agent decision-making unless the file is
-  explicitly a changelog or design record.
+- Untouched scaffolds, placeholders, drafts, and inferred content are not
+  authoritative until confirmed.
+- Accepted FSD/GDD documents govern intended product/game behavior.
+- Architecture describes verified current technical state.
+- An accepted technical design governs only its scoped change.
 
-## Update the Relevant Document
+Never edit managed templates to customize a project. Keep current truth in live
+project-owned documentation rather than only in a design or old discussion.
 
-- setup, commands, configuration, or public usage: `README.md`
-- meaningful changes: `CHANGELOG.md`
-- accepted application behavior and capabilities: `docs/project/fsd.md`
-- accepted gameplay intent and capabilities: `docs/project/gdd.md`
-- current components, boundaries, runtime, data, deployment, quality approaches,
-  decisions, and technical risks: `docs/project/architecture.md`
-- visible workflows and troubleshooting: `docs/project/user-guide.md`
-- one substantial proposed technical change:
-  `docs/project/designs/<short-name>.md`, created from
-  `docs/templates/tsd.template.md`
+## Put Information in the Right Place
 
-Update only documents affected by verified behavior. Create documentation only
-when needed to use, maintain, or govern the project.
+- setup, commands, configuration, public usage: `README.md`
+- meaningful release changes: `CHANGELOG.md`
+- accepted application behavior: `docs/project/fsd.md`
+- accepted gameplay intent: `docs/project/gdd.md`
+- current technical structure, runtime, data, deployment, risks:
+  `docs/project/architecture.md`
+- user-visible workflows/troubleshooting: `docs/project/user-guide.md`
+- substantial proposed technical change:
+  `docs/project/designs/<short-name>.md`
 
-`fsd.md`, `gdd.md`, `architecture.md`, and `user-guide.md` are on-demand
-documents. repo-seed offers their templates but does not scaffold them
-automatically. Create one with `scripts/sync-docs.py --scaffold <name>`
-(`architecture`, `fsd`, `gdd`, or `user-guide`) only when the project needs it,
-not merely because the profile could provide it.
+Update only documents affected by verified behavior. Do not create documents as
+busywork.
 
-## Growth Without Reorganization
-
-Keep `fsd.md`, `gdd.md`, `architecture.md`, and `user-guide.md` as stable
-entry points. When one gets hard to navigate, keep a concise overview there and
-link detail under the matching folder:
-
-- functional detail: `docs/project/functional/`
-- gameplay detail: `docs/project/game-design/`
-- technical detail: `docs/project/architecture/`
-- change designs: `docs/project/designs/`
-- user guidance: `docs/project/guides/`
-
-Do not create empty folders or index files preemptively.
+The FSD, GDD, architecture, and user guide are on-demand. Scaffold one only
+when the project needs it. If a stable entry point becomes too large, keep its
+overview and move detail under the matching `docs/project/` subfolder; do not
+create empty folders preemptively.
 
 ## Technical Designs
 
-Create a design only for a change involving multiple components, public
-contracts, persistence or migration, security, concurrency, deployment,
-compatibility, high uncertainty, or difficult rollback. Routine fixes and
-localized refactors need none.
+Create a technical design only when the change has substantial cross-component
+or public-contract impact, persistence/migration, security, concurrency,
+deployment/compatibility risk, high uncertainty, or difficult rollback.
+Routine fixes and localized refactors need none.
 
-Use `Proposed`, `Accepted`, `Implemented`, `Superseded`, or `Rejected` status.
-After implementation, update architecture with the current state. Do not leave
-current truth only in a design record.
+Use `Proposed`, `Accepted`, `Implemented`, `Superseded`, or `Rejected`
+status. After implementation, update architecture/current docs so the design is
+not the only record of as-built truth.
 
-## Existing-Project Bootstrap
+## Template Ownership
 
-When asked to populate documentation for an existing repository:
+Scaffolded Markdown uses source/hash provenance:
 
-1. inspect source, tests, configuration, schemas, workflows, assets, and useful
-   Git history;
-2. populate only applicable documents from relevant evidence: FSD for
-   applications or GDD for games, architecture for libraries/applications/games,
-   user guidance for user-facing products, plus README and changelog;
-3. distinguish intended behavior, verified as-built behavior, local inference,
-   and unknowns where the difference matters;
-4. cite repository evidence for meaningful inferences and request confirmation
-   before treating inferred intent as authoritative;
-5. do not invent historical technical designs or reconstruct changelog entries
-   without evidence.
+- unchanged recognized provenance may be upgraded;
+- changed/mismatched provenance is project-owned and preserved;
+- unrecognized provenance is project-owned and preserved.
 
-Game code can establish implemented mechanics but not reliably establish
-intended player experience, balance goals, or future design.
-
-## Template Review
-
-Newly scaffolded Markdown contains source-path and content-hash markers.
-
-- Current, valid provenance with unchanged content may be upgraded.
-- Current provenance with changed or mismatched content is preserved as a
-  customized, project-owned document.
-- No recognized provenance is also preserved as project-owned. Never identify
-  it as an old scaffold to migrate.
-
-When a live document cannot be verified, compare it manually with the managed
-template, using Git history when useful. Apply only relevant structural
-improvements. Preserve verified project content.
+Do not infer that an unrecognized file is an old Repo Seed scaffold. Compare
+manually when needed and preserve verified project content.
 
 ## Style
 
-- Describe verified current behavior; omit unknowns. Use concise, factual prose
-  and examples when useful. Use lists only for actual lists.
-- Do not repeat code or other authoritative documentation unless needed by
-  the reader. Link to details instead.
-- Avoid decorative formatting, emojis, unnecessary em dashes, and agent-process
-  narration. Keep historical context in changelogs or decision records.
-- Write changelog entries as short prose under a version heading, without
-  category headings or bullets. Order the sentences added, changed, fixed,
-  removed, skipping any that do not apply. Keep them factual: what changed,
-  not the agent's reasoning.
-- Keep decision rationale only in files explicitly meant for decisions or ADRs.
-- Preserve the repository's established formatting and punctuation.
+- Describe verified current behavior and omit unknown claims.
+- Prefer concise prose and links over duplicated code or documentation.
+- Keep agent process narration, decorative formatting, and historical rationale
+  out of current-state docs unless the document exists for that history.
+- Preserve the repository's established language, formatting, and punctuation.
+- Changelog entries should state what changed, not the agent's reasoning.
+
+For evidence-driven population of existing project docs, use
+`rs-documentation-bootstrap`; do not duplicate that workflow here.

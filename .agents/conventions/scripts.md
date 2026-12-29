@@ -12,11 +12,8 @@ the default for new interfaces, not a retrofit.
 
 ## Design
 
-- Preserve the existing indentation and output style.
-- Use stable, descriptive filenames for version-controlled scripts.
 - Prefer explicit arguments over machine-specific paths.
 - Use the language's argument parser rather than hand-parsing options.
-- Keep logic in small functions and side effects in the executable path.
 
 ## Help and Arguments
 
@@ -63,17 +60,11 @@ the default for new interfaces, not a retrofit.
   documented.
 - Prefer operations that can be rerun safely after an interruption, and avoid
   leaving partial output that looks complete.
-- Do not commit, push, open pull requests, or merge unless the task explicitly
-  requires it.
 
 ## Files
 
-- Use predictable output names and explicit output locations.
-- Preserve the surrounding ASCII or Unicode presentation style. Do not add
-  decoration gratuitously.
-- Avoid creating versioned copies of scripts that Git already tracks.
-- Version distributed artifacts only when the project release process requires
-  it.
+- Use explicit output locations and avoid versioned copies of scripts already
+  tracked by Git.
 
 ## Validation
 

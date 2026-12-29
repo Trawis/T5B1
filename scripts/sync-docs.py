@@ -10,6 +10,8 @@ import json
 import re
 import shutil
 import sys
+import tempfile
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
@@ -570,6 +572,24 @@ def local_changes_diff(source: Path, target: Path, path: str) -> str:
     return "".join(difflib.unified_diff(pack_lines, local_lines, fromfile=f"pack/{path}", tofile=f"local/{path}"))
 
 
+def replace_file(target: Path, write: Callable[[Path], object]) -> None:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    # Stage beside the destination so replacement does not cross filesystems.
+    with tempfile.TemporaryDirectory(prefix=".repo-seed-staging-", dir=target.parent) as directory:
+        staged = Path(directory) / "replacement"
+        write(staged)
+        staged.replace(target)
+
+
+def replace_text(target: Path, content: str) -> None:
+    def write(staged: Path) -> None:
+        staged.write_text(content, encoding="utf-8", newline="\n")
+        if target.is_file():
+            shutil.copymode(target, staged)
+
+    replace_file(target, write)
+
+
 def copy_asset(
     source_root: Path,
     target_root: Path,
@@ -600,8 +620,7 @@ def copy_asset(
         detail = f"would overwrite managed copy{note}" if existed else "would create managed copy"
         return SyncAction("copy", asset.path, detail, diff, no_baseline)
 
-    target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(source, target)
+    replace_file(target, lambda staged: shutil.copy2(source, staged))
     detail = f"overwrote managed copy{note}" if existed else "created managed copy"
     return SyncAction("copy", asset.path, detail, diff, no_baseline)
 
@@ -612,6 +631,8 @@ def prune_stale_assets(
     selected: tuple[Asset, ...],
     state: ManagedState,
     dry_run: bool,
+    *,
+    actions: list[SyncAction] | None = None,
 ) -> tuple[list[SyncAction], dict[str, str]]:
     selected_paths = {asset.path for asset in selected}
     known_paths = {asset.path for asset in manifest.assets}
@@ -626,7 +647,8 @@ def prune_stale_assets(
         if path not in selected_paths
     )
 
-    actions: list[SyncAction] = []
+    if actions is None:
+        actions = []
     tombstones: dict[str, str] = {}
     protected_paths = {
         asset.scaffold_target
@@ -693,8 +715,7 @@ def write_managed_state(
     if dry_run:
         detail = "would update managed ownership state" if existed else "would create managed ownership state"
         return SyncAction("state", manifest.state_file, detail)
-    state_path.parent.mkdir(parents=True, exist_ok=True)
-    state_path.write_text(content, encoding="utf-8", newline="\n")
+    replace_text(state_path, content)
     detail = "updated managed ownership state" if existed else "created managed ownership state"
     return SyncAction("state", manifest.state_file, detail)
 
@@ -809,8 +830,7 @@ def verified_current_scaffold(content: str, asset: Asset) -> bool | None:
 def write_scaffold(target: Path, content: str, dry_run: bool) -> None:
     if dry_run:
         return
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(content, encoding="utf-8", newline="\n")
+    replace_text(target, content)
 
 
 def upgrade_scaffold_asset(source_root: Path, target_root: Path, asset: Asset, dry_run: bool) -> SyncAction | None:
@@ -1120,36 +1140,71 @@ def synchronize(
     for relative in sorted(comparable):
         require_utf8_text(target_root, relative)
 
-    prune_actions, tombstones = prune_stale_assets(target_root, manifest, selected, managed_state, dry_run)
-    actions: list[SyncAction] = list(prune_actions)
-    actions.extend(
-        copy_asset(
-            source_root,
-            target_root,
-            asset,
-            dry_run,
-            recorded_hash=managed_state.managed_files.get(asset.path),
-            include_diff=show_diff,
+    def apply(preview: bool, actions: list[SyncAction]) -> None:
+        _, tombstones = prune_stale_assets(
+            target_root, manifest, selected, managed_state, preview, actions=actions,
         )
-        for asset in selected
+        for asset in selected:
+            actions.append(copy_asset(
+                source_root, target_root, asset, preview,
+                recorded_hash=managed_state.managed_files.get(asset.path),
+                include_diff=show_diff,
+            ))
+        for asset in scaffold_assets:
+            upgrade_action = upgrade_scaffold_asset(source_root, target_root, asset, preview)
+            actions.append(
+                upgrade_action if upgrade_action is not None
+                else scaffold_asset(source_root, target_root, asset, preview)
+            )
+        actions.append(write_managed_state(
+            source_root, target_root, manifest, profile, resolved_conventions,
+            selected, tombstones, preview,
+        ))
+
+    # Exercise every read, comparison and scaffold render before modifying files.
+    plan: list[SyncAction] = []
+    apply(True, plan)
+    # A skipped, existing scaffold destination may legitimately be a directory.
+    output_paths = {Path(asset.path) for asset in selected}
+    output_paths.add(Path(manifest.state_file))
+    output_paths.update(
+        Path(action.path) for action in plan if action.action in {"scaffold", "upgrade"}
     )
-    for asset in scaffold_assets:
-        upgrade_action = upgrade_scaffold_asset(source_root, target_root, asset, dry_run)
-        actions.append(
-            upgrade_action if upgrade_action is not None else scaffold_asset(source_root, target_root, asset, dry_run)
-        )
-    actions.append(
-        write_managed_state(
-            source_root,
-            target_root,
-            manifest,
-            profile,
-            resolved_conventions,
-            selected,
-            tombstones,
-            dry_run,
-        )
-    )
+    for path in sorted(output_paths):
+        for parent in path.parents:
+            if parent in output_paths:
+                raise ValueError(f"Sync output paths conflict: {parent} and {path}")
+    if dry_run:
+        return plan
+
+    actions: list[SyncAction] = []
+    try:
+        apply(False, actions)
+    except (OSError, ValueError, KeyboardInterrupt) as ex:
+        writes = {"copy", "remove", "upgrade", "scaffold", "state"}
+        completed = [action for action in actions if action.action in writes]
+        completed_paths = {action.path for action in completed}
+        unconfirmed = [
+            action for action in plan
+            if action.action in writes and action.path not in completed_paths
+        ]
+        lines = [
+            f"Sync interrupted while applying changes: {ex or type(ex).__name__}",
+            "Completed changes:",
+            *(f"  {action.action} {action.path}" for action in completed),
+            *(["  none"] if not completed else []),
+            "Planned changes not confirmed:",
+            *(f"  {action.action} {action.path}" for action in unconfirmed),
+            *(["  none"] if not unconfirmed else []),
+            "Review the target against your pre-sync commit or backup; do not edit managed state by hand.",
+            "Restore affected files and state from that baseline if needed, or review --dry-run and --audit "
+            "with the same pack and selections before rerunning.",
+        ]
+        message = "\n".join(lines)
+        if isinstance(ex, KeyboardInterrupt):
+            print(message, file=sys.stderr)
+            raise
+        raise OSError(message) from ex
     return actions
 
 
