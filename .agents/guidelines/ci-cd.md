@@ -53,12 +53,22 @@ version source, and release policy in project-owned guidance.
   project requires it.
 - Prefer publishing the artifact that passed validation rather than rebuilding
   it with different inputs.
+- Check release eligibility before expensive packaging. Distinguish an existing
+  release from an API or authentication failure. Do not cancel active publication.
+- Cache dependency downloads using runtime- and lockfile-aware keys; avoid
+  caching generated dependency trees or creating artifacts with no consumer.
 - Do not introduce a mandatory shared pipeline or runtime dependency.
 
 ## Runners and Permissions
 
 - Default to hosted runners unless the project explicitly opts into isolated
   self-hosted runners for trusted workloads.
+- Use an explicit authorized runner group and an opt-in repository/dispatch
+  selector with a hosted override. Reusable workflows can access caller-owned
+  self-hosted runners only within the same owner. Do not install system
+  packages during persistent-runner jobs or assume automatic hosted failover.
+- Keep untrusted PRs hosted; preserve required check names and use job-level
+  change gates where workflow path filters would leave checks pending.
 - Scope write permissions, secrets, publishing, and deployment credentials to
   the jobs and trusted refs that need them.
 - Prefer short-lived credentials where supported; never expose credentials in

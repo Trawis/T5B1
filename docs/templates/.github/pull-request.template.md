@@ -12,7 +12,7 @@ unchanged scaffold may be upgraded
 
 ## Validation
 
-- [ ] Relevant tests, build, and lint or format checks ran, or skips are listed in Risks / Notes
+- [ ] Relevant checks and affected behavior were verified; evidence and any blocked, skipped or deferred checks are listed below or in Risks / Notes
 - [ ] Documentation and changelog were updated when needed
 
 ## Linked Issue / Requirements
