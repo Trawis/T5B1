@@ -1224,11 +1224,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--conventions",
         help=(
-            "Comma-separated convention ids to install, e.g. 'csharp,unity' (known: angular, "
-            "c, cpp, csharp, css, dart, django, fastapi, flutter, gdscript, go, html, java, "
-            "javascript, kotlin, laravel, lua, nextjs, nodejs, php, powershell, python, "
-            "rails, react, ruby, rust, scripts, shell, springboot, sql, swift, typescript, "
-            "unity, vue). Later syncs reuse the recorded selection."
+            "Comma-separated convention ids to install (for example 'csharp,unity'). An unknown id "
+            "stops the sync and lists the supported ones. Later syncs reuse the recorded selection."
         ),
     )
     parser.add_argument(
@@ -1332,10 +1329,10 @@ def main(argv: list[str] | None = None) -> int:
             for line in report:
                 print(line)
             return 0
+        state = read_managed_state(target_root, manifest)
         if args.profile:
             profile = args.profile
         else:
-            state = read_managed_state(target_root, manifest)
             if not state.exists or state.profile not in manifest.profiles:
                 raise ValueError(
                     "No reusable project profile is recorded; pass --profile with "
@@ -1364,6 +1361,14 @@ def main(argv: list[str] | None = None) -> int:
     print(f"source         {source_root}")
     print(f"target         {target_root}")
     print(f"profile        {profile}")
+    if state.pack_version and version_key(state.pack_version, "target pack version") > version_key(
+        manifest.pack_version, "source pack version"
+    ):
+        effect = "would downgrade" if dry_run else "downgraded"
+        print(
+            f"NOTE: this pack ({manifest.pack_version}) is older than the installed version "
+            f"({state.pack_version}), so the sync {effect} this repository."
+        )
     for action in actions:
         print(f"{action.action:<14} {action.path} ({action.detail})")
         if action.diff:

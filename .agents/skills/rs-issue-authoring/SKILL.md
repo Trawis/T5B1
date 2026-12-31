@@ -40,8 +40,9 @@ without the explicit authorization described under Hosted Writes.
    `Done when` as concrete, observable or testable conditions so a later agent
    can tell when it is complete without inventing product decisions. Describe
    behavior and contracts rather than file paths or line numbers that will go
-   stale. Include `Suggested approach` only when repository evidence supports
-   it, and add optional sections only when this issue benefits.
+   stale. For substantial work, apply the slicing guidance in `issues.md`.
+   Include `Suggested approach` only when repository evidence supports it,
+   and add optional sections only when this issue benefits.
 9. Present the draft with a short evidence summary: what was inspected, any
    duplicates or related work found, assumptions, and open questions that could
    change the issue.

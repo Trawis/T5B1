@@ -13,6 +13,8 @@
 # requests". Pull-request runs triggered by the default token require approval.
 # For unattended checks, pass an appropriately scoped personal access token or
 # GitHub App token using the optional secrets block below.
+# Cross-owner callers use the hosted default; caller-owned self-hosted runners
+# are available only to same-owner reusable workflows with authorized access.
 name: repo-seed sync
 
 on:

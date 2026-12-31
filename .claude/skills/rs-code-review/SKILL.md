@@ -18,7 +18,9 @@ When a governing issue or explicit acceptance criteria exist:
 - Mark each criterion satisfied, unsatisfied or unverifiable, with evidence.
   Distinguish intentional, justified scope decisions from omissions and
   unrelated work; report conflicts with current repository evidence.
-- An unverifiable criterion is a validation gap, not a defect.
+- Apply the validation rules in `AGENTS.md` when judging evidence. Passing
+  builds, irrelevant tests or zero-test runs do not establish behavior.
+  An unverifiable criterion is a validation gap, not a defect.
 
 Report concrete findings first, then acceptance coverage when applicable,
 checks run and remaining validation gaps.

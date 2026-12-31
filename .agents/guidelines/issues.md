@@ -55,6 +55,20 @@ Behavior, and Environment; Additional Context is optional.
 Do not use title prefixes such as `[BUG]` and do not add priority labels by
 default. Documentation maintenance is a `type: chore`.
 
+## Substantial Work
+
+When broad product work benefits from sequencing, define bounded vertical
+slices that each deliver an independently exercisable user or player outcome
+across the necessary layers. Start with a playable core loop or representative
+mechanic for games, including success, failure and feedback. State dependencies,
+exclusions where useful, and observable acceptance conditions for each slice.
+Validate a slice's behavior before accepting it or expanding its scope;
+distinguish prototypes and deferred validation from accepted functionality.
+
+Preserve approved product scope and sequencing. Necessary enabling
+infrastructure, migrations and genuinely atomic changes are valid; simple
+changes need no extra planning ceremony.
+
 ## Triage and Decisions
 
 Before creating a new issue, check current implementation and existing open/
